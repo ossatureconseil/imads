@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta name="robots" content="noindex, nofollow">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>IMADS | Former les administrateurs et dirigeants sociaux</title>
@@ -1206,7 +1206,7 @@ const cl=ft.querySelectorAll('.top>div')[3];if(cl){const a=cl.querySelectorAll('
 const il=ft.querySelectorAll('.top>div')[2]?.querySelector('ul');if(il)il.insertAdjacentHTML('beforeend',PL.map(q=>`<li><a href="#p-${ESC(q.slug)}">${ESC(q.titre)}</a></li>`).join(''));
 const by=ft.querySelector('.bot p');if(by)by.textContent=`© ${TODAY.slice(0,4)} IMADS. Tous droits réservés.`};
 /* Bouton « Modifier cette page » : visible pour l'équipe après une première visite de l'espace d'administration */
-const EDIT=k=>{let on=false;try{on=localStorage.getItem('imads-editeur')==='1'}catch(e){}if(/[?&]editer\b/.test(location.search)){on=true;try{localStorage.setItem('imads-editeur','1')}catch(e){}}if(!on)return;let b=document.getElementById('edbtn');if(!b){b=document.createElement('a');b.id='edbtn';b.className='edbtn';document.body.appendChild(b)}
+const EDIT=k=>{let on=/[?&]editer\b/.test(location.search);try{localStorage.removeItem('imads-editeur');if(localStorage.getItem('sveltia-cms.user'))on=true}catch(e){}if(!on){const x=document.getElementById('edbtn');if(x)x.remove();return}let b=document.getElementById('edbtn');if(!b){b=document.createElement('a');b.id='edbtn';b.className='edbtn';document.body.appendChild(b)}
 let m;const col=(c,f)=>`admin/#/collections/${c}${f?'/entries/'+f:''}`;
 b.href=k==='accueil'?col('pages','accueil'):k==='a-propos'?col('pages','a-propos'):(m=k.match(/^formation-/))?col('catalogue','formations'):(m=k.match(/^actualite-/))?col('actualites','liste'):k==='agenda'?col('catalogue','sessions'):k==='mediatheque'?col('institut','mediatheque'):/^expertise/.test(k)?col('institut','expertises'):/^p-/.test(k)?col('pages-libres','liste'):k==='contact'?col('reglages','coordonnees'):col('pages','bandeaux');
 b.innerHTML=`${SV.edit||''}Modifier cette page`;b.target='_blank';b.rel='noopener'};

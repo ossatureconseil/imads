@@ -2,6 +2,8 @@ backend:
   name: github
   repo: ossatureconseil/imads
   branch: main
+  base_url: https://cms-auth.ossature-conseil.workers.dev
+  auth_scope: public_repo
   commit_messages:
     create: 'Ajout : {{slug}}'
     update: 'Mise à jour : {{slug}}'

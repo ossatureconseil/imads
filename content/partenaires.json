@@ -1,0 +1,16 @@
+{
+  "partenaires": [
+    {
+      "nom": "Institut des Hautes Études en Management (IHEM)",
+      "logo": "img/logo-ihem.webp",
+      "texte": "Partenaire de l'IMADS pour le Certificat d'Administrateur de société.",
+      "lien": ""
+    },
+    {
+      "nom": "Institut Tunisien des Administrateurs (ITA)",
+      "logo": "img/logo-ita.webp",
+      "texte": "Journée annuelle et Prix d'Excellence remis au Directeur Exécutif de l'IMADS, septembre 2026.",
+      "lien": "#actualite-prix-excellence-ita"
+    }
+  ]
+}

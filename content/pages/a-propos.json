@@ -1,0 +1,34 @@
+{
+  "stat_1_valeur": "2021",
+  "stat_1_libelle": "Année de création",
+  "stat_2_valeur": "Bamako",
+  "stat_2_libelle": "Siège de l'institut",
+  "stat_3_valeur": "IHEM",
+  "stat_3_libelle": "Partenaire du Certificat d'Administrateur de société",
+  "stat_4_valeur": "ITA",
+  "stat_4_libelle": "Prix d'Excellence remis au Directeur Exécutif, 2026",
+  "mission_titre": "Notre mission",
+  "mission_texte": "Répondre aux besoins de préparation et d'accompagnement des administrateurs et dirigeants sociaux, acteurs essentiels de la performance, du leadership et de la bonne gouvernance des entreprises et organisations, publiques ou privées.",
+  "mission_texte_2": "L'IMADS est un centre de formation spécialisé dans le renforcement des compétences des dirigeants, des administrateurs de sociétés anonymes et des responsables d'autres formes d'entreprises (SARL, SUARL…). Depuis sa création en 2021, il s'est rapidement distingué comme une référence dans la formation et le développement des capacités. Il propose, avec l'Institut des Hautes Études en Management (IHEM), le Certificat d'Administrateur de société.",
+  "mission_texte_3": "Il s'engage à promouvoir les meilleures pratiques de gouvernance d'entreprise, pour soutenir la croissance et l'efficacité des entreprises publiques et privées.",
+  "photo_legende": "Journée annuelle de l'Institut Tunisien des Administrateurs, septembre 2026.",
+  "actions_titre": "Ce que nous faisons",
+  "valeurs_titre": "Nos valeurs",
+  "valeurs_texte": "Quatre exigences guident les formations de l'institut.",
+  "actions": [
+    "Développer les compétences essentielles pour une gestion d'entreprise performante",
+    "Former aux meilleures pratiques de gouvernance pour garantir un pilotage efficace",
+    "Préparer les administrateurs et dirigeants à conduire leurs entreprises vers l'excellence",
+    "Former aux normes éthiques et déontologiques des secteurs sensibles, comme les banques et les assurances",
+    "Former à la gestion des risques et à la conformité réglementaire",
+    "Mettre à disposition des administrateurs qualifiés, fiables et compétents",
+    "Renforcer les capacités des dirigeants des entreprises publiques et privées",
+    "Promouvoir les principes de bonne gouvernance au sein des organisations"
+  ],
+  "valeurs": [
+    "Professionnalisme",
+    "Impartialité",
+    "Déontologie",
+    "Expertise"
+  ]
+}

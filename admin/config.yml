@@ -1,0 +1,1293 @@
+backend:
+  name: github
+  repo: ossatureconseil/imads
+  branch: main
+  commit_messages:
+    create: 'Ajout : {{slug}}'
+    update: 'Mise à jour : {{slug}}'
+    delete: 'Suppression : {{slug}}'
+    uploadMedia: 'Photo ajoutée : {{path}}'
+    deleteMedia: 'Photo supprimée : {{path}}'
+app_title: IMADS · Gestion du site
+logo:
+  src: ../img/logo.svg
+site_url: https://ossatureconseil.github.io/imads/
+display_url: https://ossatureconseil.github.io/imads/
+media_folder: img/uploads
+public_folder: img/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2000
+slug:
+  encoding: ascii
+  clean_accents: true
+collections:
+- name: catalogue
+  label: Formations et sessions
+  icon: school
+  files:
+  - name: sessions
+    label: Sessions (dates)
+    file: content/sessions.json
+    fields:
+    - name: sessions
+      label: Sessions
+      widget: list
+      required: false
+      summary: '{{fields.date}} · {{fields.titre}}'
+      fields:
+      - name: formation
+        label: Formation
+        widget: relation
+        required: true
+        collection: catalogue
+        file: formations
+        value_field: formations.*.id
+        search_fields: &id003
+        - formations.*.titre
+        display_fields: &id004
+        - formations.*.titre
+      - name: date
+        label: Date de début
+        widget: datetime
+        required: true
+        time_format: false
+        date_format: DD/MM/YYYY
+        format: YYYY-MM-DD
+      - name: titre
+        label: Titre affiché
+        widget: string
+        hint: Laissez vide pour reprendre le nom de la formation.
+        required: false
+      - name: accroche
+        label: Phrase courte
+        widget: string
+        required: false
+      - name: lieu
+        label: Lieu
+        widget: string
+        required: false
+      - name: longue
+        label: Formation longue (plusieurs semaines)
+        widget: boolean
+        hint: Si coché, la session s'affiche « en cours » après son ouverture.
+        required: false
+        default: false
+      - name: fin
+        label: Date de fin (formations longues)
+        widget: datetime
+        required: false
+        time_format: false
+        date_format: DD/MM/YYYY
+        format: YYYY-MM-DD
+      hint: 'Ajoutez une session : elle s''affiche sur l''accueil, l''agenda et la fiche formation. Le site met en avant la plus proche, puis la retire d''elle-même une fois passée.'
+  - name: formations
+    label: Formations (catalogue)
+    file: content/formations.json
+    fields:
+    - name: formations
+      label: Formations
+      widget: list
+      required: false
+      summary: '{{fields.titre}}'
+      fields:
+      - name: titre
+        label: Nom de la formation
+        widget: string
+        required: true
+      - name: id
+        label: Adresse de la page
+        widget: string
+        hint: Mots en minuscules séparés par des tirets, sans accents. Ne la changez plus une fois publiée.
+        required: true
+        pattern:
+        - ^[a-z0-9-]+$
+        - Minuscules, chiffres et tirets uniquement
+      - name: resume
+        label: Résumé (une phrase)
+        widget: text
+        required: true
+      - name: certifiante
+        label: Formation certifiante
+        widget: boolean
+        required: false
+        default: false
+      - name: icone
+        label: Pictogramme
+        widget: select
+        required: false
+        options: &id001
+        - award
+        - gavel
+        - landmark
+        - users
+        - shield-check
+        - scale
+        - trending-up
+        - calendar-days
+        - handshake
+        - phone
+        - badge-check
+        - map-pin
+        - medal
+        default: award
+      - name: photo
+        label: Photo
+        widget: image
+        required: false
+        choose_url: false
+      - &id002
+        name: cadrage
+        label: Cadrage de la photo
+        widget: string
+        hint: 'Point de la photo à garder visible : « 50% 30% » = centré, plutôt vers le haut. Laissez vide si vous ne savez pas.'
+        required: false
+      - name: publics
+        label: Publics
+        widget: select
+        required: false
+        multiple: true
+        options:
+        - label: Administrateurs
+          value: adm
+        - label: Dirigeants
+          value: dir
+        - label: Banque et assurance
+          value: fin
+      - name: introduction
+        label: Présentation (paragraphes)
+        widget: list
+        required: false
+        field:
+          name: paragraphe
+          label: Paragraphe
+          widget: text
+          required: false
+      - name: public_cible
+        label: À qui s'adresse la formation
+        widget: list
+        required: false
+      - name: titre_competences
+        label: Titre de la liste de compétences
+        widget: string
+        hint: 'Par défaut : « Ce que vous saurez faire ».'
+        required: false
+      - name: competences
+        label: Compétences développées
+        widget: list
+        required: false
+      - name: infos
+        label: Informations pratiques
+        widget: list
+        required: false
+        fields:
+        - name: icone
+          label: Pictogramme
+          widget: select
+          required: false
+          options: *id001
+        - name: libelle
+          label: Intitulé
+          widget: string
+          required: false
+        - name: valeur
+          label: Valeur
+          widget: string
+          required: false
+      - name: formations_liees
+        label: Formations liées
+        widget: relation
+        required: false
+        multiple: true
+        collection: catalogue
+        file: formations
+        value_field: formations.*.id
+        search_fields:
+        - formations.*.titre
+        display_fields:
+        - formations.*.titre
+- name: actualites
+  label: Actualités et Notes
+  icon: newspaper
+  files:
+  - name: liste
+    label: Toutes les actualités
+    file: content/actualites.json
+    fields:
+    - name: actualites
+      label: Actualités
+      widget: list
+      required: false
+      summary: '{{fields.date}} · {{fields.titre}}'
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: true
+      - name: id
+        label: Adresse de la page
+        widget: string
+        hint: Minuscules et tirets, sans accents. Ne la changez plus une fois publiée.
+        required: true
+        pattern:
+        - ^[a-z0-9-]+$
+        - Minuscules, chiffres et tirets uniquement
+      - name: categorie
+        label: Catégorie
+        widget: select
+        required: true
+        options:
+        - Formations
+        - Notes de l'IMADS
+        - Événements
+      - name: date
+        label: Date de publication
+        widget: datetime
+        required: true
+        time_format: false
+        date_format: DD/MM/YYYY
+        format: YYYY-MM-DD
+      - name: masquer_apres
+        label: Retirer de l'accueil après le
+        widget: datetime
+        hint: Utile pour une annonce de date.
+        required: false
+        time_format: false
+        date_format: DD/MM/YYYY
+        format: YYYY-MM-DD
+      - name: chapeau
+        label: Chapeau (résumé)
+        widget: text
+        required: true
+      - name: photo
+        label: Photo du haut de page
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+      - name: citation
+        label: Citation mise en avant
+        widget: text
+        required: false
+      - name: points_cles
+        label: Points clés
+        widget: list
+        required: false
+      - name: texte
+        label: Texte de l'article (paragraphes)
+        widget: list
+        required: false
+        field:
+          name: paragraphe
+          label: Paragraphe
+          widget: text
+          required: false
+      - name: formation
+        label: Formation liée
+        widget: relation
+        required: false
+        collection: catalogue
+        file: formations
+        value_field: formations.*.id
+        search_fields: *id003
+        display_fields: *id004
+      - name: galerie
+        label: Photos de l'article
+        widget: list
+        required: false
+        field:
+          name: photo
+          label: Photo
+          widget: image
+          required: false
+          choose_url: false
+      - name: icone
+        label: Pictogramme
+        widget: string
+        required: false
+      - name: mise_en_forme
+        label: Mise en forme
+        widget: select
+        required: false
+        options:
+        - label: Standard
+          value: ''
+        - label: Annonce du Certificat
+          value: cert
+      hint: Une actualité datée dans le futur ne s'affiche qu'à partir de cette date.
+- name: pages
+  label: Textes des pages
+  icon: description
+  files:
+  - name: accueil
+    label: Accueil
+    file: content/pages/accueil.json
+    fields:
+    - name: ban_surtitre
+      label: 'Bannière : petite ligne au-dessus du titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: ban_titre
+      label: 'Bannière : grand titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: ban_texte
+      label: 'Bannière : texte'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: ban_bouton_1
+      label: 'Bannière : bouton jaune'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: ban_bouton_2
+      label: 'Bannière : bouton contour'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: bannieres
+      label: 'Bannière : photos (3 conseillées)'
+      widget: list
+      hint: Elles défilent en fondu. Photos horizontales, avec des personnes, au moins 1600 px de large.
+      required: false
+      max: 3
+      fields:
+      - name: photo
+        label: Photo
+        widget: image
+        required: true
+        choose_url: false
+      - *id002
+    - name: formations_titre
+      label: 'Formations : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: formations_texte
+      label: 'Formations : texte'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: certificat_titre
+      label: 'Certificat : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: certificat_texte
+      label: 'Certificat : texte'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: certificat_bouton
+      label: 'Certificat : bouton'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: engagements_titre
+      label: 'Engagements : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: engagements_texte
+      label: 'Engagements : texte'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: engagement_1_titre
+      label: 'Engagement 1 : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: engagement_1_texte
+      label: 'Engagement 1 : texte'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: engagement_2_titre
+      label: 'Engagement 2 : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: engagement_2_texte
+      label: 'Engagement 2 : texte'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: engagement_3_titre
+      label: 'Engagement 3 : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: engagement_3_texte
+      label: 'Engagement 3 : texte'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: table_titre
+      label: 'Table du conseil : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: table_texte
+      label: 'Table du conseil : texte'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: publics_titre
+      label: 'Publics : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: public_1
+      label: 'Publics : administrateurs'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: public_2
+      label: 'Publics : dirigeants'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: public_3
+      label: 'Publics : organisations'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: diagnostic_titre
+      label: 'Diagnostic : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: diagnostic_texte
+      label: 'Diagnostic : texte'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: prix_titre
+      label: 'Prix : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: prix_texte
+      label: 'Prix : texte principal'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: prix_texte_2
+      label: 'Prix : second paragraphe'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: notes_titre
+      label: 'Notes : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: notes_texte
+      label: 'Notes : texte'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+  - name: a-propos
+    label: L'institut
+    file: content/pages/a-propos.json
+    fields:
+    - name: stat_1_valeur
+      label: 'Chiffre 1 : valeur'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: stat_1_libelle
+      label: 'Chiffre 1 : libellé'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: stat_2_valeur
+      label: 'Chiffre 2 : valeur'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: stat_2_libelle
+      label: 'Chiffre 2 : libellé'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: stat_3_valeur
+      label: 'Chiffre 3 : valeur'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: stat_3_libelle
+      label: 'Chiffre 3 : libellé'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: stat_4_valeur
+      label: 'Chiffre 4 : valeur'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: stat_4_libelle
+      label: 'Chiffre 4 : libellé'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: mission_titre
+      label: 'Mission : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: mission_texte
+      label: 'Mission : texte en gras'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: mission_texte_2
+      label: 'Mission : paragraphe 2'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: mission_texte_3
+      label: 'Mission : paragraphe 3'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: photo_legende
+      label: Légende de la photo
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: actions_titre
+      label: '« Ce que nous faisons » : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: valeurs_titre
+      label: 'Valeurs : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: valeurs_texte
+      label: 'Valeurs : texte'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: actions
+      label: Ce que nous faisons (liste)
+      widget: list
+      hint: Un élément par ligne. Laissez vide pour garder la liste actuelle.
+      required: false
+    - name: valeurs
+      label: Valeurs (liste)
+      widget: list
+      hint: Un élément par ligne. Laissez vide pour garder la liste actuelle.
+      required: false
+  - name: commun
+    label: Encadrés communs à plusieurs pages
+    file: content/pages/commun.json
+    fields:
+    - name: duo_1_titre
+      label: 'Encadré « administrateur » : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: duo_1_texte
+      label: 'Encadré « administrateur » : texte'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: duo_2_titre
+      label: 'Encadré « sur mesure » : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: duo_2_texte
+      label: 'Encadré « sur mesure » : texte'
+      widget: text
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+    - name: appel_titre
+      label: 'Bandeau d''appel final : titre'
+      widget: string
+      hint: Laissez vide pour garder le texte d'origine.
+      required: false
+  - name: bandeaux
+    label: Haut des pages (titre, texte, photo)
+    file: content/bandeaux.json
+    fields:
+    - name: formations
+      label: Page « Formations »
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: false
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo de fond
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+      hint: Le bandeau vert en haut de chaque page.
+    - name: agenda
+      label: Page « Agenda »
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: false
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo de fond
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+    - name: actualites
+      label: Page « Actualités »
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: false
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo de fond
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+    - name: a-propos
+      label: Page « L'institut »
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: false
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo de fond
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+    - name: expertises
+      label: Page « Domaines d'expertise »
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: false
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo de fond
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+    - name: diagnostic
+      label: Page « Diagnostic »
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: false
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo de fond
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+    - name: inscription
+      label: Page « Inscription »
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: false
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo de fond
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+    - name: sur-mesure
+      label: Page « Formations sur mesure »
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: false
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo de fond
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+    - name: contact
+      label: Page « Contact »
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: false
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo de fond
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+    - name: trouver-un-administrateur
+      label: Page « Trouver un administrateur »
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: false
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo de fond
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+    - name: mediatheque
+      label: Page « Médiathèque »
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: false
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo de fond
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+    - name: mentions-legales
+      label: Page « Mentions légales »
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: false
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo de fond
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+    - name: confidentialite
+      label: Page « Confidentialité »
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: false
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo de fond
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+- name: pages-libres
+  label: Nouvelles pages
+  icon: note_add
+  files:
+  - name: liste
+    label: Pages créées par l'IMADS
+    file: content/pages-libres.json
+    fields:
+    - name: pages
+      label: Pages
+      widget: list
+      required: false
+      summary: '{{fields.titre}}'
+      fields:
+      - name: titre
+        label: Titre de la page
+        widget: string
+        required: true
+      - name: slug
+        label: Adresse de la page
+        widget: string
+        hint: Minuscules et tirets, ex. « nos-intervenants ». La page sera à l'adresse …/#p-nos-intervenants.
+        required: true
+        pattern:
+        - ^[a-z0-9-]+$
+        - Minuscules, chiffres et tirets uniquement
+      - name: sous_titre
+        label: Texte sous le titre
+        widget: text
+        required: false
+      - name: photo
+        label: Photo du haut de page
+        widget: image
+        required: false
+        choose_url: false
+      - *id002
+      - name: menu
+        label: Afficher dans le menu principal
+        widget: boolean
+        hint: 2 pages au maximum.
+        required: false
+        default: false
+      - name: menu_libelle
+        label: Nom court dans le menu
+        widget: string
+        required: false
+      - name: blocs
+        label: Contenu de la page
+        widget: list
+        hint: Ajoutez, déplacez ou supprimez des blocs.
+        required: false
+        types:
+        - name: texte
+          label: Texte
+          widget: object
+          fields:
+          - name: titre
+            label: Titre
+            widget: string
+            required: false
+          - name: texte
+            label: Texte
+            widget: markdown
+            hint: 'Gras : **mot**. Lien : [texte](adresse). Liste : une ligne par élément, commençant par « - ».'
+            required: false
+            buttons:
+            - bold
+            - italic
+            - link
+            - bulleted-list
+            editor_components: []
+            modes:
+            - rich_text
+        - name: texte_photo
+          label: Texte et photo
+          widget: object
+          fields:
+          - name: titre
+            label: Titre
+            widget: string
+            required: false
+          - name: texte
+            label: Texte
+            widget: markdown
+            required: false
+            buttons:
+            - bold
+            - italic
+            - link
+            - bulleted-list
+            editor_components: []
+            modes:
+            - rich_text
+          - name: photo
+            label: Photo
+            widget: image
+            required: false
+            choose_url: false
+          - name: legende
+            label: Légende de la photo
+            widget: string
+            required: false
+          - name: photo_a_gauche
+            label: Photo à gauche
+            widget: boolean
+            required: false
+            default: false
+          - name: bouton
+            label: Texte du bouton
+            widget: string
+            required: false
+          - name: lien
+            label: Lien du bouton
+            widget: string
+            hint: 'Page du site (ex. #contact) ou adresse complète.'
+            required: false
+        - name: chiffres
+          label: Chiffres clés
+          widget: object
+          fields:
+          - name: titre
+            label: Titre
+            widget: string
+            required: false
+          - name: elements
+            label: Chiffres
+            widget: list
+            required: false
+            max: 4
+            fields:
+            - name: valeur
+              label: Chiffre
+              widget: string
+              required: true
+            - name: libelle
+              label: Ce qu'il représente
+              widget: string
+              required: false
+        - name: cartes
+          label: Cartes
+          widget: object
+          fields:
+          - name: titre
+            label: Titre
+            widget: string
+            required: false
+          - name: texte
+            label: Texte d'introduction
+            widget: text
+            required: false
+          - name: elements
+            label: Cartes
+            widget: list
+            required: false
+            fields:
+            - name: titre
+              label: Titre
+              widget: string
+              required: true
+            - name: texte
+              label: Texte
+              widget: text
+              required: false
+            - name: lien
+              label: Lien (facultatif)
+              widget: string
+              required: false
+        - name: questions
+          label: Questions fréquentes
+          widget: object
+          fields:
+          - name: titre
+            label: Titre
+            widget: string
+            required: false
+          - name: elements
+            label: Questions
+            widget: list
+            required: false
+            fields:
+            - name: question
+              label: Question
+              widget: string
+              required: true
+            - name: reponse
+              label: Réponse
+              widget: markdown
+              required: false
+              buttons:
+              - bold
+              - italic
+              - link
+              - bulleted-list
+              editor_components: []
+              modes:
+              - rich_text
+        - name: citation
+          label: Citation
+          widget: object
+          fields:
+          - name: texte
+            label: Citation
+            widget: text
+            required: true
+          - name: auteur
+            label: Auteur
+            widget: string
+            required: false
+        - name: photo
+          label: Grande photo
+          widget: object
+          fields:
+          - name: photo
+            label: Photo
+            widget: image
+            required: true
+            choose_url: false
+          - name: legende
+            label: Légende
+            widget: string
+            required: false
+        - name: appel
+          label: Bandeau d'appel (bouton)
+          widget: object
+          fields:
+          - name: titre
+            label: Titre
+            widget: string
+            required: true
+          - name: texte
+            label: Texte
+            widget: string
+            required: false
+          - name: bouton
+            label: Texte du bouton
+            widget: string
+            required: false
+          - name: lien
+            label: Lien du bouton
+            widget: string
+            required: false
+        typeKey: type
+      hint: Créez une page en empilant des blocs. Elle est ajoutée au pied de page, et au menu si vous le demandez.
+- name: institut
+  label: L'institut
+  icon: apartment
+  files:
+  - name: expertises
+    label: Domaines d'expertise
+    file: content/expertises.json
+    fields:
+    - name: expertises
+      label: Domaines
+      widget: list
+      required: false
+      summary: '{{fields.titre}}'
+      fields:
+      - name: titre
+        label: Titre
+        widget: string
+        required: true
+      - name: id
+        label: Adresse de la page
+        widget: string
+        required: true
+        pattern:
+        - ^[a-z0-9-]+$
+        - Minuscules, chiffres et tirets uniquement
+      - name: resume
+        label: Résumé
+        widget: text
+        required: false
+      - name: description
+        label: Description
+        widget: text
+        required: false
+      - name: icone
+        label: Pictogramme
+        widget: select
+        required: false
+        options: *id001
+      - name: formation
+        label: Formation associée
+        widget: relation
+        required: false
+        collection: catalogue
+        file: formations
+        value_field: formations.*.id
+        search_fields: *id003
+        display_fields: *id004
+      - name: points
+        label: Points clés
+        widget: list
+        required: false
+        fields:
+        - name: titre
+          label: Titre
+          widget: string
+          required: false
+        - name: texte
+          label: Texte
+          widget: text
+          required: false
+      - name: questions
+        label: Questions du diagnostic
+        widget: list
+        required: false
+  - name: mediatheque
+    label: Médiathèque (photos)
+    file: content/mediatheque.json
+    fields:
+    - name: photos
+      label: Photos
+      widget: list
+      required: false
+      summary: '{{fields.legende}}'
+      fields:
+      - name: photo
+        label: Photo
+        widget: image
+        required: true
+        choose_url: false
+      - name: legende
+        label: Légende
+        widget: string
+        required: true
+  - name: partenaires
+    label: Partenaires
+    file: content/partenaires.json
+    fields:
+    - name: partenaires
+      label: Partenaires
+      widget: list
+      required: false
+      summary: '{{fields.nom}}'
+      fields:
+      - name: nom
+        label: Nom
+        widget: string
+        required: true
+      - name: logo
+        label: Logo
+        widget: image
+        required: false
+        choose_url: false
+      - name: texte
+        label: Texte
+        widget: text
+        required: false
+      - name: lien
+        label: Lien (facultatif)
+        widget: string
+        required: false
+  - name: evenements
+    label: Événements (agenda)
+    file: content/evenements.json
+    fields:
+    - name: evenements
+      label: Événements
+      widget: list
+      required: false
+      summary: '{{fields.titre}}'
+      fields:
+      - name: periode
+        label: Date ou période
+        widget: string
+        hint: Ex. « Septembre 2026 »
+        required: true
+      - name: titre
+        label: Titre
+        widget: string
+        required: true
+      - name: texte
+        label: Texte
+        widget: text
+        required: false
+      - name: lien
+        label: Lien
+        widget: string
+        hint: 'Ex. #actualite-prix-excellence-ita'
+        required: false
+      - name: icone
+        label: Pictogramme
+        widget: select
+        required: false
+        options: *id001
+- name: reglages
+  label: Coordonnées
+  icon: call
+  files:
+  - name: coordonnees
+    label: Coordonnées et pied de page
+    file: content/reglages.json
+    fields:
+    - name: telephone
+      label: Téléphone principal
+      widget: string
+      required: true
+    - name: telephone_2
+      label: Second téléphone
+      widget: string
+      required: false
+    - name: email
+      label: Adresse e-mail
+      widget: string
+      required: true
+    - name: adresse
+      label: Adresse
+      widget: string
+      required: false
+    - name: linkedin
+      label: Page LinkedIn
+      widget: string
+      required: false
+    - name: presentation
+      label: Présentation dans le pied de page
+      widget: text
+      required: false

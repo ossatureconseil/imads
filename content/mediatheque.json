@@ -1,0 +1,20 @@
+{
+  "photos": [
+    {
+      "photo": "img/ita-panel.webp",
+      "legende": "Panel de la Journée annuelle de l'Institut Tunisien des Administrateurs"
+    },
+    {
+      "photo": "img/ita-echange.webp",
+      "legende": "Échanges entre participants"
+    },
+    {
+      "photo": "img/ita-duo.webp",
+      "legende": "Intervenants lors d'une session"
+    },
+    {
+      "photo": "img/ita-salle.webp",
+      "legende": "Participants à la Journée annuelle"
+    }
+  ]
+}

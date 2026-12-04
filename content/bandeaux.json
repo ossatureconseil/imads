@@ -1,0 +1,80 @@
+{
+  "formations": {
+    "titre": "Nos formations",
+    "sous_titre": "Un parcours certifiant et six formations thématiques, de la gouvernance du conseil à la responsabilité du dirigeant.",
+    "photo": "img/c-seminaire.webp",
+    "cadrage": "50% 35%"
+  },
+  "agenda": {
+    "titre": "Agenda des sessions",
+    "sous_titre": "Les prochaines sessions de formation de l'IMADS et les événements récents de l'institut.",
+    "photo": "img/ita-echange.webp",
+    "cadrage": "50% 35%"
+  },
+  "actualites": {
+    "titre": "Actualités et Notes de l'IMADS",
+    "sous_titre": "Les sessions de l'institut, ses événements et ses analyses sur la gouvernance.",
+    "photo": "img/ita-salle.webp",
+    "cadrage": "50% 45%"
+  },
+  "a-propos": {
+    "titre": "L'institut",
+    "sous_titre": "Un institut de formation des administrateurs et dirigeants sociaux, fondé à Bamako en 2021.",
+    "photo": "img/ita-panel.webp",
+    "cadrage": "50% 40%"
+  },
+  "expertises": {
+    "titre": "Domaines d'expertise",
+    "sous_titre": "Six domaines au cœur de la fonction d'administrateur et de dirigeant.",
+    "photo": "img/c-equipe.webp",
+    "cadrage": "50% 35%"
+  },
+  "diagnostic": {
+    "titre": "Diagnostic de gouvernance",
+    "sous_titre": "Vingt-quatre questions en six domaines. Répondez pour votre organisation : le résultat indique vos priorités et les formations utiles.",
+    "photo": "img/c-revue.webp",
+    "cadrage": "50% 50%"
+  },
+  "inscription": {
+    "titre": "S'inscrire à une formation",
+    "sous_titre": "Remplissez ce formulaire : l'institut vous recontacte pour confirmer le programme, les modalités et les dates.",
+    "photo": "img/c-auditoire.webp",
+    "cadrage": "50% 40%"
+  },
+  "sur-mesure": {
+    "titre": "Formations sur mesure",
+    "sous_titre": "Un programme construit pour votre conseil d'administration, votre comité de direction ou vos équipes.",
+    "photo": "img/c-reunion.webp",
+    "cadrage": "50% 30%"
+  },
+  "contact": {
+    "titre": "Contactez-nous",
+    "sous_titre": "Une question sur une formation, une session ou un besoin particulier : l'institut vous répond.",
+    "photo": "img/c-echange.webp",
+    "cadrage": "50% 40%"
+  },
+  "trouver-un-administrateur": {
+    "titre": "Trouver un administrateur qualifié",
+    "sous_titre": "Parmi ses missions, l'IMADS met à disposition des organisations des administrateurs qualifiés, fiables et compétents, pour les sociétés publiques comme privées.",
+    "photo": "img/c-accord.webp",
+    "cadrage": "50% 30%"
+  },
+  "mediatheque": {
+    "titre": "Médiathèque",
+    "sous_titre": "Les temps forts de l'institut en images.",
+    "photo": "img/ita-duo.webp",
+    "cadrage": "50% 40%"
+  },
+  "mentions-legales": {
+    "titre": "Mentions légales",
+    "sous_titre": "Informations légales relatives au site de l'institut.",
+    "photo": "img/c-plume.webp",
+    "cadrage": "50% 50%"
+  },
+  "confidentialite": {
+    "titre": "Politique de confidentialité",
+    "sous_titre": "Utilisation des informations transmises par le site.",
+    "photo": "img/c-plume.webp",
+    "cadrage": "50% 50%"
+  }
+}

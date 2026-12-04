@@ -1,0 +1,195 @@
+{
+  "actualites": [
+    {
+      "id": "certificat-session-decembre-2026",
+      "categorie": "Formations",
+      "date": "2026-12-08",
+      "masquer_apres": "",
+      "titre": "Certificat d'Administrateur de société : la session de décembre est ouverte",
+      "chapeau": "Une nouvelle promotion a commencé le parcours, en partenariat avec l'IHEM. Les pré-inscriptions pour la suivante sont ouvertes.",
+      "photo": "img/c-reunion.webp",
+      "cadrage": "50% 30%",
+      "citation": "L'expérience vous apprend à agir. La gouvernance vous apprend à décider.",
+      "points_cles": [
+        "Session ouverte le 8 décembre 2026",
+        "Formation certifiante, en partenariat avec l'IHEM",
+        "Pré-inscriptions ouvertes pour la prochaine promotion",
+        "Informations : (+223) 71 13 74 13 · rc@imads-mali.net"
+      ],
+      "texte": [
+        "La session de décembre 2026 du Certificat d'Administrateur de société a débuté le 8 décembre. Elle est organisée par l'IMADS en partenariat avec l'Institut des Hautes Études en Management (IHEM).",
+        "Cette formation certifiante s'adresse aux administrateurs en fonction, aux dirigeants d'entreprises, aux cadres supérieurs des secteurs public ou privé et aux professionnels, en activité ou à la retraite, qui aspirent à siéger dans des conseils d'administration.",
+        "Elle prépare les participants aux exigences qui pèsent aujourd'hui sur les conseils : gouvernance, conformité, gestion des risques, cybersécurité et responsabilité des dirigeants.",
+        "Vous souhaitez rejoindre la prochaine promotion ? Les pré-inscriptions sont ouvertes : l'institut vous communiquera en priorité les dates de la prochaine session."
+      ],
+      "formation": "certificat-administrateur",
+      "icone": "award",
+      "mise_en_forme": "cert",
+      "galerie": []
+    },
+    {
+      "id": "certificat-nouvelle-date",
+      "categorie": "Formations",
+      "date": "2026-11-23",
+      "masquer_apres": "2026-12-08",
+      "titre": "Certificat d'Administrateur de société : nouvelle date le 8 décembre 2026",
+      "chapeau": "Expérience, compétences, certification : où en êtes-vous aujourd'hui ?",
+      "photo": "img/c-reunion.webp",
+      "cadrage": "50% 30%",
+      "citation": "L'expérience vous apprend à agir. La gouvernance vous apprend à décider.",
+      "points_cles": [
+        "Prochaine session : 8 décembre 2026",
+        "Formation certifiante, en partenariat avec l'IHEM",
+        "Pour administrateurs, dirigeants, cadres supérieurs et futurs administrateurs",
+        "Informations : (+223) 71 13 74 13 · rc@imads-mali.net"
+      ],
+      "texte": [
+        "L'expérience vous apprend à agir. La formation vous apprend à prendre du recul. La gouvernance vous apprend à décider. La certification vient structurer et valoriser ces compétences.",
+        "Votre expérience vous a construit : investissez maintenant dans les compétences qui donneront une nouvelle dimension à votre parcours. La prochaine session du Certificat d'Administrateur de société, organisé en partenariat avec l'Institut des Hautes Études en Management (IHEM), débute le 8 décembre 2026.",
+        "Cette certification est destinée aux administrateurs en fonction, aux dirigeants d'entreprises, aux cadres supérieurs des secteurs public ou privé et aux professionnels, en activité ou à la retraite, qui aspirent à siéger un jour dans des conseils d'administration."
+      ],
+      "formation": "certificat-administrateur",
+      "icone": "award",
+      "mise_en_forme": "cert",
+      "galerie": []
+    },
+    {
+      "id": "prix-excellence-ita",
+      "categorie": "Événements",
+      "date": "2026-09-28",
+      "masquer_apres": "",
+      "titre": "L'IMADS à la Journée annuelle de l'Institut Tunisien des Administrateurs",
+      "chapeau": "Une présence qui renforce la coopération africaine en matière de gouvernance, et un Prix d'Excellence pour le Directeur Exécutif.",
+      "photo": "img/ita-salle.webp",
+      "cadrage": "50% 40%",
+      "citation": "Pour une gouvernance responsable, performante.",
+      "points_cles": [
+        "Participation à la Journée annuelle de l'Institut Tunisien des Administrateurs",
+        "Prix d'Excellence remis au Directeur Exécutif de l'IMADS",
+        "Un engagement pour la coopération africaine en matière de gouvernance"
+      ],
+      "texte": [
+        "L'Institut Malien des Administrateurs et Dirigeants Sociaux (IMADS) a pris part à la Journée annuelle de l'Institut Tunisien des Administrateurs (ITA), un rendez-vous consacré aux enjeux et aux évolutions de la gouvernance d'entreprise.",
+        "Cette participation témoigne de l'engagement de l'IMADS à renforcer les échanges et la coopération entre les acteurs africains de la gouvernance.",
+        "À cette occasion, le Directeur Exécutif de l'IMADS a reçu un Prix d'Excellence pour son engagement en faveur de la gouvernance et de l'administration des sociétés. Cette distinction constitue une reconnaissance de l'engagement de l'IMADS dans la professionnalisation des administrateurs, le renforcement des compétences et la promotion des bonnes pratiques de gouvernance au Mali et en Afrique."
+      ],
+      "formation": "",
+      "icone": "medal",
+      "mise_en_forme": "award",
+      "galerie": [
+        "img/ita-panel.webp",
+        "img/ita-echange.webp",
+        "img/ita-duo.webp",
+        "img/ita-salle.webp"
+      ]
+    },
+    {
+      "id": "experience-ne-suffit-plus",
+      "categorie": "Notes de l'IMADS",
+      "date": "2026-10-05",
+      "masquer_apres": "",
+      "titre": "L'expérience ne suffit plus",
+      "chapeau": "Pourquoi les professionnels expérimentés continuent-ils de se former ?",
+      "photo": "img/c-seminaire.webp",
+      "cadrage": "50% 35%",
+      "citation": "Se former, ce n'est pas remettre son expérience en question. C'est lui donner une nouvelle dimension.",
+      "points_cles": [
+        "Actualiser ses connaissances",
+        "Prendre du recul sur ses pratiques",
+        "Renforcer ses capacités de décision",
+        "Mieux comprendre les risques et responsabilités liés à sa fonction",
+        "Structurer et valoriser les compétences acquises"
+      ],
+      "texte": [
+        "L'expérience vous apprend à agir. Elle vous permet de faire face aux situations, de prendre des décisions et de construire votre parcours professionnel. Mais avec l'évolution des entreprises, des réglementations et des exigences de gouvernance, l'expérience seule ne suffit plus toujours.",
+        "Se former, ce n'est pas remettre son expérience en question : c'est lui donner une nouvelle dimension. La formation permet au professionnel expérimenté d'actualiser ses connaissances, de prendre du recul sur ses pratiques, de renforcer ses capacités de décision, de mieux comprendre les risques et responsabilités liés à sa fonction, et de structurer les compétences acquises au fil des années.",
+        "Un dirigeant ou un administrateur performant ne se définit pas uniquement par le nombre d'années d'expérience, mais par sa capacité à continuer à apprendre, à s'adapter et à décider avec discernement."
+      ],
+      "formation": "certificat-administrateur",
+      "icone": "graduation-cap",
+      "mise_en_forme": "",
+      "galerie": []
+    },
+    {
+      "id": "signer-c-est-s-engager",
+      "categorie": "Notes de l'IMADS",
+      "date": "2026-08-19",
+      "masquer_apres": "",
+      "titre": "Signer, c'est s'engager",
+      "chapeau": "La signature du dirigeant : un simple acte administratif ou un véritable engagement juridique ?",
+      "photo": "img/c-mains.webp",
+      "cadrage": "50% 50%",
+      "citation": "Derrière une signature, il y a une décision. Et derrière une décision, il peut y avoir une responsabilité.",
+      "points_cles": [
+        "Le document respecte-t-il les procédures applicables ?",
+        "Le signataire dispose-t-il des pouvoirs nécessaires ?",
+        "Les conséquences financières et juridiques ont-elles été évaluées ?",
+        "La décision est-elle correctement documentée ?",
+        "Pourrait-on la justifier demain ?"
+      ],
+      "texte": [
+        "Pour un dirigeant, signer un contrat, une convention, une décision ou un engagement financier n'est jamais un simple geste administratif. Derrière une signature, il y a une décision. Et derrière une décision, il peut y avoir une responsabilité.",
+        "Un dirigeant ne peut pas tout contrôler personnellement : il s'appuie sur ses collaborateurs, ses conseils, ses directions juridique et financière ou ses organes de gouvernance. Mais cette confiance ne doit pas remplacer le contrôle, la vérification et la traçabilité.",
+        "Avant de signer, plusieurs questions méritent d'être posées : le document respecte-t-il les procédures applicables ? Le signataire dispose-t-il des pouvoirs nécessaires ? Les conséquences financières et juridiques ont-elles été évaluées ? La décision a-t-elle été correctement documentée ? Le dirigeant serait-il capable de la justifier demain ?",
+        "La responsabilité civile et pénale des dirigeants ne se découvre pas lorsque le problème survient : elle se comprend et se prévient en amont. C'est l'objet de la formation de l'IMADS dédiée à ce sujet, dont la session s'est tenue le 26 septembre 2026 à l'Hôtel Dunia, ACI 2000, à Bamako."
+      ],
+      "formation": "responsabilite-dirigeants",
+      "icone": "signature",
+      "mise_en_forme": "",
+      "galerie": []
+    },
+    {
+      "id": "diriger-repondre-de-ses-actes",
+      "categorie": "Notes de l'IMADS",
+      "date": "2026-08-17",
+      "masquer_apres": "",
+      "titre": "Diriger, c'est aussi répondre de ses actes",
+      "chapeau": "La responsabilité du dirigeant doit être pensée sous l'angle de la prévention, pas seulement de la sanction.",
+      "photo": "img/c-signature.webp",
+      "cadrage": "50% 40%",
+      "citation": "Diriger, ce n'est pas seulement décider.",
+      "points_cles": [
+        "Comprendre ses obligations",
+        "Connaître les limites de ses pouvoirs",
+        "Maîtriser les mécanismes de délégation",
+        "Renforcer les contrôles internes",
+        "Assurer la traçabilité des décisions"
+      ],
+      "texte": [
+        "Les mécanismes de contrôle jouent un rôle essentiel dans la vie des institutions. Ils permettent d'identifier les écarts, de renforcer les procédures et de rappeler que toute fonction de responsabilité s'accompagne d'obligations.",
+        "Diriger, ce n'est pas seulement décider. C'est aussi créer les conditions permettant de s'assurer que les décisions prises sont conformes aux règles, correctement exécutées et suffisamment documentées.",
+        "Comprendre ses obligations, connaître les limites de ses pouvoirs, maîtriser les mécanismes de délégation, renforcer les contrôles internes et assurer la traçabilité des décisions constituent autant de moyens de réduire les risques."
+      ],
+      "formation": "responsabilite-dirigeants",
+      "icone": "gavel",
+      "mise_en_forme": "",
+      "galerie": []
+    },
+    {
+      "id": "administrateurs-certifies",
+      "categorie": "Notes de l'IMADS",
+      "date": "2026-07-27",
+      "masquer_apres": "",
+      "titre": "Demain, des administrateurs compétents et certifiés",
+      "chapeau": "Les exigences des conseils d'administration évoluent : la compétence devient un critère.",
+      "photo": "img/c-auditoire.webp",
+      "cadrage": "50% 40%",
+      "citation": "La certification ne remplace pas l'expérience : elle lui donne une reconnaissance structurée.",
+      "points_cles": [
+        "Analyser des informations financières complexes",
+        "Challenger les décisions stratégiques avec discernement",
+        "Anticiper les risques et protéger l'intérêt de l'entreprise",
+        "Contribuer à une gouvernance performante et responsable"
+      ],
+      "texte": [
+        "Pendant longtemps, l'expérience et le réseau suffisaient pour accéder à un conseil d'administration. Aujourd'hui, le contexte a profondément changé : gouvernance, conformité, gestion des risques, cybersécurité, responsabilité des dirigeants.",
+        "Les organisations attendent désormais de leurs administrateurs bien plus qu'une présence aux réunions. Elles recherchent des femmes et des hommes capables d'analyser des informations financières complexes, de challenger les décisions stratégiques avec discernement, d'anticiper les risques et de contribuer à une gouvernance performante et responsable.",
+        "La certification ne remplace pas l'expérience : elle lui donne une reconnaissance structurée. Les conseils d'administration de demain auront besoin d'administrateurs d'une compétence certifiée, et pas seulement d'occuper un siège."
+      ],
+      "formation": "certificat-administrateur",
+      "icone": "badge-check",
+      "mise_en_forme": "",
+      "galerie": []
+    }
+  ]
+}

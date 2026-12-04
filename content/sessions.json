@@ -1,0 +1,22 @@
+{
+  "sessions": [
+    {
+      "formation": "certificat-administrateur",
+      "date": "2026-12-08",
+      "titre": "Certificat d'Administrateur de société",
+      "accroche": "Formation certifiante, en partenariat avec l'IHEM",
+      "lieu": "",
+      "longue": true,
+      "fin": ""
+    },
+    {
+      "formation": "responsabilite-dirigeants",
+      "date": "2026-09-26",
+      "titre": "Responsabilité civile et pénale des dirigeants",
+      "accroche": "Formation pratique, concrète et 100 % applicable",
+      "lieu": "Hôtel Dunia, ACI 2000, Bamako",
+      "longue": false,
+      "fin": ""
+    }
+  ]
+}

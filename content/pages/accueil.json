@@ -1,0 +1,47 @@
+{
+  "ban_surtitre": "Institut Malien des Administrateurs et Dirigeants Sociaux, Bamako, depuis 2021",
+  "ban_titre": "Former les administrateurs et dirigeants à mieux décider.",
+  "ban_texte": "L'IMADS forme les administrateurs et dirigeants sociaux aux responsabilités du conseil et de la direction, dans les sociétés publiques comme privées.",
+  "ban_bouton_1": "Voir les formations",
+  "ban_bouton_2": "Découvrir l'institut",
+  "formations_titre": "Nos formations pour mieux décider",
+  "formations_texte": "Un parcours certifiant et six formations thématiques, de la gouvernance du conseil à la responsabilité du dirigeant.",
+  "certificat_titre": "Un siège au conseil se prépare.",
+  "certificat_texte": "Le Certificat d'Administrateur de société, avec l'IHEM, prépare à exercer un mandat : analyser, challenger, anticiper, et répondre de ses décisions.",
+  "certificat_bouton": "Découvrir le Certificat",
+  "engagements_titre": "Professionnaliser la fonction d'administrateur",
+  "engagements_texte": "Depuis 2021, l'IMADS prépare à Bamako les administrateurs et dirigeants de SA, SARL et SUARL, publiques comme privées, à exercer leurs responsabilités.",
+  "engagement_1_titre": "Former",
+  "engagement_1_texte": "Le Certificat d'Administrateur de société, avec l'IHEM, et six formations thématiques : gouvernance, responsabilité du dirigeant, risques et conformité, éthique, management.",
+  "engagement_2_titre": "Promouvoir les meilleures pratiques",
+  "engagement_2_texte": "Pour soutenir la croissance et l'efficacité des entreprises : les Notes de l'IMADS, le diagnostic de gouvernance et les échanges avec les instituts d'administrateurs, comme l'Institut Tunisien des Administrateurs.",
+  "engagement_3_titre": "Mettre à disposition des administrateurs",
+  "engagement_3_texte": "L'une des missions de l'institut : proposer aux organisations des administrateurs qualifiés, fiables et compétents.",
+  "table_titre": "Chaque siège engage des responsabilités.",
+  "table_texte": "Président, administrateur indépendant, comité d'audit : choisissez un siège, nous vous indiquons la formation de l'IMADS qui y prépare.",
+  "publics_titre": "À qui s'adressent nos formations",
+  "public_1": "Administrateurs de sociétés anonymes et membres de conseils, nouvellement nommés ou en fonction depuis longtemps.",
+  "public_2": "Dirigeants et mandataires sociaux, gérants de SARL, de SUARL et d'autres formes d'entreprises.",
+  "public_3": "Entreprises et organisations publiques ou privées qui forment leurs instances et leurs équipes dirigeantes.",
+  "diagnostic_titre": "Votre conseil est‑il bien armé ?",
+  "diagnostic_texte": "Vingt-quatre questions en six domaines, de la gouvernance à la conformité. En quelques minutes, repérez vos priorités et les formations utiles à votre organisation.",
+  "prix_titre": "Un Prix d'Excellence pour l'engagement de l'IMADS",
+  "prix_texte": "Lors de la Journée annuelle de l'Institut Tunisien des Administrateurs (ITA), le Directeur Exécutif de l'IMADS a reçu un Prix d'Excellence pour son engagement en faveur de la gouvernance et de l'administration des sociétés.",
+  "prix_texte_2": "Une reconnaissance de l'action de l'institut pour la professionnalisation des administrateurs et la promotion des bonnes pratiques de gouvernance au Mali et en Afrique.",
+  "notes_titre": "Les Notes de l'IMADS",
+  "notes_texte": "Les tribunes de l'institut sur la responsabilité, la certification et la gouvernance.",
+  "bannieres": [
+    {
+      "photo": "img/h1.webp",
+      "cadrage": "58% 35%"
+    },
+    {
+      "photo": "img/h2.webp",
+      "cadrage": "72% 35%"
+    },
+    {
+      "photo": "img/h4.webp",
+      "cadrage": "78% 40%"
+    }
+  ]
+}

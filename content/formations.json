@@ -1,0 +1,264 @@
+{
+  "formations": [
+    {
+      "id": "certificat-administrateur",
+      "titre": "Certificat d'Administrateur de société",
+      "resume": "Une formation certifiante pour acquérir les compétences recherchées par les conseils d'administration et préparer un mandat d'administrateur.",
+      "certifiante": true,
+      "icone": "award",
+      "photo": "img/c-reunion.webp",
+      "cadrage": "55% 35%",
+      "publics": [
+        "adm",
+        "dir"
+      ],
+      "introduction": [
+        "Les entreprises évoluent dans un environnement marqué par des exigences accrues en matière de gouvernance, de conformité, de gestion des risques, de cybersécurité et de responsabilité des dirigeants. Siéger au sein d'un conseil d'administration ne se résume plus à assister aux réunions ou à voter des résolutions.",
+        "Le Certificat d'Administrateur de société de l'IMADS permet de renforcer sa crédibilité et de développer les compétences indispensables pour être remarqué et sélectionné pour un mandat d'administrateur, dans les sociétés publiques comme privées."
+      ],
+      "public_cible": [
+        "Administrateurs en fonction",
+        "Dirigeants d'entreprises",
+        "Cadres supérieurs des secteurs public ou privé",
+        "Professionnels, en activité ou à la retraite, qui aspirent à siéger dans des conseils d'administration"
+      ],
+      "titre_competences": "Les compétences développées",
+      "competences": [
+        "Analyser les états financiers avec discernement",
+        "Évaluer et anticiper les risques stratégiques",
+        "Challenger les orientations proposées par la Direction Générale",
+        "Veiller au respect des règles de gouvernance et contribuer à une gouvernance performante et responsable"
+      ],
+      "infos": [
+        {
+          "icone": "handshake",
+          "libelle": "Partenaire",
+          "valeur": "Institut des Hautes Études en Management (IHEM)"
+        },
+        {
+          "icone": "award",
+          "libelle": "Formation",
+          "valeur": "Certifiante"
+        },
+        {
+          "icone": "phone",
+          "libelle": "Informations et inscriptions",
+          "valeur": "(+223) 71 13 74 13"
+        }
+      ],
+      "formations_liees": [
+        "gouvernance-entreprise",
+        "responsabilite-dirigeants",
+        "risques-conformite"
+      ]
+    },
+    {
+      "id": "responsabilite-dirigeants",
+      "titre": "Responsabilité civile et pénale des dirigeants",
+      "resume": "Comprendre ses responsabilités. Sécuriser ses décisions. Protéger son avenir.",
+      "certifiante": false,
+      "icone": "gavel",
+      "photo": "img/c-signature.webp",
+      "cadrage": "50% 40%",
+      "publics": [
+        "dir",
+        "adm"
+      ],
+      "introduction": [
+        "Pour un dirigeant, signer un contrat, une convention, une décision ou un engagement financier n'est jamais un simple geste administratif : derrière une signature, il y a une décision, et derrière une décision, il peut y avoir une responsabilité.",
+        "Irrégularités de gestion, manquements, préjudices : à quel moment la responsabilité civile et pénale d'un dirigeant peut-elle être engagée ? Cette formation pratique, concrète et directement applicable aide à prévenir plutôt qu'à subir."
+      ],
+      "public_cible": [
+        "Dirigeants",
+        "Administrateurs",
+        "Cadres supérieurs"
+      ],
+      "titre_competences": "Les questions traitées",
+      "competences": [
+        "Connaître ses obligations et les limites de ses pouvoirs",
+        "Maîtriser les mécanismes de délégation",
+        "Renforcer les contrôles internes et la traçabilité des décisions",
+        "Les bonnes questions à se poser avant de signer"
+      ],
+      "infos": [
+        {
+          "icone": "map-pin",
+          "libelle": "Lieu de la dernière session",
+          "valeur": "Hôtel Dunia, ACI 2000, Bamako"
+        },
+        {
+          "icone": "circle-check",
+          "libelle": "Approche",
+          "valeur": "Pratique, concrète et 100 % applicable"
+        },
+        {
+          "icone": "phone",
+          "libelle": "Informations et inscriptions",
+          "valeur": "(+223) 71 13 74 13"
+        }
+      ],
+      "formations_liees": [
+        "certificat-administrateur",
+        "risques-conformite",
+        "ethique-deontologie"
+      ]
+    },
+    {
+      "id": "gouvernance-entreprise",
+      "titre": "Gouvernance d'entreprise",
+      "resume": "Maîtriser les meilleures pratiques de gouvernance pour garantir un pilotage efficace du conseil et de la direction.",
+      "certifiante": false,
+      "icone": "landmark",
+      "photo": "img/c-table.webp",
+      "cadrage": "50% 40%",
+      "publics": [
+        "adm"
+      ],
+      "introduction": [],
+      "public_cible": [
+        "Administrateurs de sociétés anonymes",
+        "Présidents et membres de conseils d'administration",
+        "Dirigeants exécutifs"
+      ],
+      "titre_competences": "",
+      "competences": [
+        "Rôle, composition et fonctionnement du conseil d'administration",
+        "Répartition des pouvoirs entre conseil et direction",
+        "Comités spécialisés du conseil",
+        "Information et responsabilité des administrateurs"
+      ],
+      "infos": [],
+      "formations_liees": [
+        "risques-conformite",
+        "administration-direction",
+        "ethique-deontologie"
+      ]
+    },
+    {
+      "id": "administration-direction",
+      "titre": "Administration et direction des sociétés",
+      "resume": "Préparer les administrateurs de SA, SARL et SUARL à remplir leurs fonctions avec succès.",
+      "certifiante": false,
+      "icone": "users",
+      "photo": "img/c-animateur.webp",
+      "cadrage": "60% 40%",
+      "publics": [
+        "adm",
+        "dir"
+      ],
+      "introduction": [],
+      "public_cible": [
+        "Administrateurs de SA nouvellement nommés",
+        "Gérants et dirigeants de SARL et SUARL",
+        "Responsables d'autres formes d'entreprises"
+      ],
+      "titre_competences": "",
+      "competences": [
+        "Missions et obligations de l'administrateur",
+        "Fonctionnement des organes sociaux",
+        "Spécificités des SA, SARL et SUARL",
+        "Préparation et tenue des réunions du conseil"
+      ],
+      "infos": [],
+      "formations_liees": [
+        "gouvernance-entreprise",
+        "management-performance",
+        "risques-conformite"
+      ]
+    },
+    {
+      "id": "risques-conformite",
+      "titre": "Gestion des risques et conformité",
+      "resume": "Identifier, maîtriser les risques et assurer la conformité réglementaire pour sécuriser vos activités.",
+      "certifiante": false,
+      "icone": "shield-check",
+      "photo": "img/c-revue.webp",
+      "cadrage": "50% 50%",
+      "publics": [
+        "adm",
+        "fin"
+      ],
+      "introduction": [],
+      "public_cible": [
+        "Administrateurs et membres de comités",
+        "Dirigeants",
+        "Responsables risques et conformité"
+      ],
+      "titre_competences": "",
+      "competences": [
+        "Cartographie et évaluation des risques",
+        "Rôle du conseil dans la maîtrise des risques",
+        "Contrôle interne et dispositifs de suivi",
+        "Obligations réglementaires et veille"
+      ],
+      "infos": [],
+      "formations_liees": [
+        "ethique-deontologie",
+        "gouvernance-entreprise",
+        "management-performance"
+      ]
+    },
+    {
+      "id": "ethique-deontologie",
+      "titre": "Éthique et déontologie",
+      "resume": "Normes éthiques et déontologiques propres aux secteurs sensibles, comme les banques et les assurances.",
+      "certifiante": false,
+      "icone": "scale",
+      "photo": "img/c-mains.webp",
+      "cadrage": "50% 50%",
+      "publics": [
+        "adm",
+        "fin"
+      ],
+      "introduction": [],
+      "public_cible": [
+        "Administrateurs et dirigeants du secteur financier",
+        "Organisations des secteurs sensibles",
+        "Responsables conformité"
+      ],
+      "titre_competences": "",
+      "competences": [
+        "Codes de conduite et chartes éthiques",
+        "Prévention des conflits d'intérêts",
+        "Déontologie de l'administrateur",
+        "Culture d'intégrité dans l'organisation"
+      ],
+      "infos": [],
+      "formations_liees": [
+        "risques-conformite",
+        "gouvernance-entreprise",
+        "administration-direction"
+      ]
+    },
+    {
+      "id": "management-performance",
+      "titre": "Management et performance",
+      "resume": "Développer les compétences essentielles pour une gestion d'entreprise performante et durable.",
+      "certifiante": false,
+      "icone": "trending-up",
+      "photo": "img/c-equipe.webp",
+      "cadrage": "40% 40%",
+      "publics": [
+        "dir"
+      ],
+      "introduction": [],
+      "public_cible": [
+        "Dirigeants et cadres de direction",
+        "Responsables d'organisations publiques et privées"
+      ],
+      "titre_competences": "",
+      "competences": [
+        "Leadership des dirigeants",
+        "Pilotage stratégique et suivi de la performance",
+        "Conduite du changement",
+        "Performance durable de l'organisation"
+      ],
+      "infos": [],
+      "formations_liees": [
+        "administration-direction",
+        "gouvernance-entreprise",
+        "risques-conformite"
+      ]
+    }
+  ]
+}

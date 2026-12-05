@@ -1,9 +1,23 @@
 {
-  "ban_surtitre": "Institut Malien des Administrateurs et Dirigeants Sociaux, Bamako, depuis 2021",
+  "ban_surtitre": "Institut Malien des Administrateurs et Dirigeants Sociaux",
   "ban_titre": "Former les administrateurs et dirigeants à mieux décider.",
   "ban_texte": "L'IMADS forme les administrateurs et dirigeants sociaux aux responsabilités du conseil et de la direction, dans les sociétés publiques comme privées.",
   "ban_bouton_1": "Voir les formations",
   "ban_bouton_2": "Découvrir l'institut",
+  "bannieres": [
+    {
+      "photo": "img/h1.webp",
+      "cadrage": "58% 35%"
+    },
+    {
+      "photo": "img/h2.webp",
+      "cadrage": "72% 35%"
+    },
+    {
+      "photo": "img/h4.webp",
+      "cadrage": "78% 40%"
+    }
+  ],
   "formations_titre": "Nos formations pour mieux décider",
   "formations_texte": "Un parcours certifiant et six formations thématiques, de la gouvernance du conseil à la responsabilité du dirigeant.",
   "certificat_titre": "Un siège au conseil se prépare.",
@@ -29,19 +43,5 @@
   "prix_texte": "Lors de la Journée annuelle de l'Institut Tunisien des Administrateurs (ITA), le Directeur Exécutif de l'IMADS a reçu un Prix d'Excellence pour son engagement en faveur de la gouvernance et de l'administration des sociétés.",
   "prix_texte_2": "Une reconnaissance de l'action de l'institut pour la professionnalisation des administrateurs et la promotion des bonnes pratiques de gouvernance au Mali et en Afrique.",
   "notes_titre": "Les Notes de l'IMADS",
-  "notes_texte": "Les tribunes de l'institut sur la responsabilité, la certification et la gouvernance.",
-  "bannieres": [
-    {
-      "photo": "img/h1.webp",
-      "cadrage": "58% 35%"
-    },
-    {
-      "photo": "img/h2.webp",
-      "cadrage": "72% 35%"
-    },
-    {
-      "photo": "img/h4.webp",
-      "cadrage": "78% 40%"
-    }
-  ]
+  "notes_texte": "Les tribunes de l'institut sur la responsabilité, la certification et la gouvernance."
 }

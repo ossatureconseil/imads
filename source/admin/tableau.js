@@ -28,7 +28,7 @@ const label=m=>{for(const[r,l]of MSG)if(r.test(m))return l;return m.replace(/^(M
 const verb=m=>/^Ajout/.test(m)?'Ajout':/^Suppression/.test(m)?'Suppression':/^Photo/.test(m)?'Photos':'Modification';
 
 const TB=()=>document.querySelector('.bottom-navigation [role=toolbar]')||document.querySelector('[role=toolbar][aria-label=Globale],[role=toolbar][aria-label=Global]');
-let root,shown=false;const start=location.hash;
+let root,shown=false,autoT=0;const start=location.hash;
 const user=()=>{try{const u=JSON.parse(localStorage.getItem('sveltia-cms.user')||'null');return u&&(u.name||u.login)||''}catch(e){return''}};
 
 function go(h,b){hide();location.hash=h;if(!b)return;const t0=Date.now();const iv=setInterval(()=>{const btn=[...document.querySelectorAll('.content-editor button')].find(x=>{const t=x.textContent.replace(/[\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().toLowerCase();return t==='add ajouter '+b||t==='ajouter '+b||t==='add add '+b||t==='add '+b});if(btn){clearInterval(iv);setTimeout(()=>btn.click(),150)}else if(Date.now()-t0>8000)clearInterval(iv)},200)}
@@ -97,8 +97,8 @@ function show(){if(!root)build();place();root.hidden=false;document.documentElem
 function hide(){if(root){root.hidden=true;document.documentElement.classList.remove('tb-on');mark(false)}}
 function mark(on){const b=document.getElementById('tb-home');if(b)b.classList.toggle('on',on)}
 addEventListener('resize',place);
-addEventListener('hashchange',()=>{if(root&&!root.hidden)hide()});
-setInterval(()=>{document.querySelectorAll('[role=status].sui,.sui.infobar,[class*=infobar]').forEach(x=>{if(/Change Language|available in English/i.test(x.textContent))x.style.display='none'});const tb=TB();if(!tb){if(root&&!root.hidden)hide();return}
+addEventListener('hashchange',()=>{if(Date.now()-autoT<5000)return;if(root&&!root.hidden)hide()});
+setInterval(()=>{document.querySelectorAll('[role=status].sui,.sui.infobar,[class*=infobar]').forEach(x=>{if(/Sveltia CMS|Change Language|available in English/i.test(x.textContent))x.style.display='none'});const tb=TB();if(!tb){if(root&&!root.hidden)hide();return}
  if(!document.getElementById('tb-home')){const g=tb.querySelector('.buttons');if(g){const b=document.createElement('button');b.id='tb-home';b.type='button';b.className='tb-home';b.title='Tableau de bord';b.setAttribute('aria-label','Tableau de bord');b.innerHTML=I('space_dashboard')+'<span>Tableau de bord</span>';b.onclick=()=>show();const logo=g.querySelector('button:has(>img.logo)');(logo||g.firstChild)?.after(b);mark(root&&!root.hidden)}}
- if(!shown){shown=true;if(!start||/^#\/?$/.test(start)||/^#\/collections\/agenda\/?$/.test(start))show()}},300);
+ if(!shown){shown=true;if(!start||/^#\/?$/.test(start)||/^#\/collections\/agenda\/?$/.test(start)){autoT=Date.now();show()}}},300);
 })();

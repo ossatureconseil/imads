@@ -70,7 +70,7 @@ button>img.logo{width:auto!important;height:34px!important;max-width:140px!impor
 [role=toolbar][aria-label=Globale] [aria-label^="Créer"]:hover{background:#ffc62a!important}
 
 /* ---------- Barre latérale ---------- */
-.primary-sidebar{background:var(--i-panel)!important;border-right:1px solid var(--i-line)!important;padding:14px 10px!important}
+.primary-sidebar{overflow-x:hidden!important;background:var(--i-panel)!important;border-right:1px solid var(--i-line)!important;padding:14px 10px!important}
 .primary-sidebar [role=tree]{background:transparent!important;border:0!important}
 .primary-sidebar .option-group>.label{font-size:12px!important;font-weight:600!important;letter-spacing:.02em;color:var(--i-muted)!important;padding-inline:10px!important}
 .primary-sidebar [role=treeitem]>.row{border-radius:9px!important;color:var(--i-ink2);font-weight:500;transition:background .15s}

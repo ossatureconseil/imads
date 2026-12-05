@@ -17,7 +17,7 @@ Note technique pour toute personne qui reprend le site.
 | `content/` | Contenus du site (sessions, formations, actualités, textes, coordonnées) |
 | `img/` | Photos (WebP). `img/uploads/` : photos ajoutées depuis l'espace de gestion. `img/partage/` : images de partage générées |
 | `fonts/`, `js/` | Polices et bibliothèque d'animation, hébergées sur le site (aucun appel à un service tiers) |
-| `admin/` | Espace de gestion : `config.yml` (champs proposés à l'équipe) et Sveltia CMS hébergé sur le site |
+| `admin/` | Espace de gestion : `config.yml` (rubriques et champs proposés à l'équipe), habillage IMADS dans `index.html`, Sveltia CMS, ses polices et sa traduction française hébergés sur le site |
 | `source/` | Code source : `src/` (HTML, CSS, JS), `build.py`, `tools/cms.py` |
 | `site.json` | Adresse du site et ouverture aux moteurs de recherche |
 | `.github/workflows/` | Régénération automatique des pages et veille du site |
@@ -86,5 +86,5 @@ Le dépôt, le relais d'authentification et le nom de domaine doivent être au n
 | Fréquence | Action |
 | --- | --- |
 | Chaque mois | Vérifier la veille, les formulaires (envoi test) et l'agenda |
-| Chaque trimestre | Mettre à jour Sveltia CMS (`admin/`) et GSAP (`js/`), relancer les tests |
+| Chaque trimestre | Mettre à jour Sveltia CMS (`admin/`, puis `python3 tools/sveltia_local.py` pour ses polices et traductions) et GSAP (`js/`), relancer les tests |
 | Chaque année | Revoir les mentions légales, la politique de confidentialité et la liste des accès |

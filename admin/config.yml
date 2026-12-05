@@ -13,6 +13,7 @@ backend:
 app_title: IMADS · Gestion du site
 logo:
   src: ../img/logo.svg
+  show_in_header: true
 site_url: https://ossatureconseil.github.io/imads/
 display_url: https://ossatureconseil.github.io/imads/
 publish_mode:
@@ -37,19 +38,22 @@ slug:
   encoding: ascii
   clean_accents: true
 collections:
-- name: catalogue
-  label: Formations et sessions
-  icon: school
+- name: agenda
+  label: Agenda
+  icon: calendar_month
+  description: Les sessions s'affichent sur l'accueil, dans l'agenda et sur la fiche de chaque formation.
   files:
   - name: sessions
-    label: Sessions (dates)
+    label: Sessions de formation
     file: content/sessions.json
     fields:
     - name: sessions
       label: Sessions
       widget: list
       required: false
-      summary: '{{fields.date}} · {{fields.titre}}'
+      summary: '{{fields.date | date("DD/MM/YYYY")}} · {{fields.formation}}'
+      label_singular: session
+      add_to_top: true
       fields:
       - name: formation
         label: Formation
@@ -58,9 +62,9 @@ collections:
         collection: catalogue
         file: formations
         value_field: formations.*.id
-        search_fields: &id003
+        search_fields: &id001
         - formations.*.titre
-        display_fields: &id004
+        display_fields: &id002
         - formations.*.titre
       - name: date
         label: Date de début
@@ -96,42 +100,40 @@ collections:
         date_format: DD/MM/YYYY
         format: YYYY-MM-DD
       hint: 'Ajoutez une session : elle s''affiche sur l''accueil, l''agenda et la fiche formation. Le site met en avant la plus proche, puis la retire d''elle-même une fois passée.'
-  - name: formations
-    label: Formations (catalogue)
-    file: content/formations.json
+  - name: evenements
+    label: Événements
+    file: content/evenements.json
     fields:
-    - name: formations
-      label: Formations
+    - name: evenements
+      label: Événements
       widget: list
       required: false
-      summary: '{{fields.titre}}'
+      summary: '{{fields.periode}} · {{fields.titre}}'
+      label_singular: événement
       fields:
+      - name: periode
+        label: Date ou période
+        widget: string
+        hint: Ex. « Septembre 2026 »
+        required: true
       - name: titre
-        label: Nom de la formation
+        label: Titre
         widget: string
         required: true
-      - name: id
-        label: Adresse de la page
-        widget: string
-        hint: Mots en minuscules séparés par des tirets, sans accents. Ne la changez plus une fois publiée.
-        required: true
-        pattern:
-        - ^[a-z0-9-]+$
-        - Minuscules, chiffres et tirets uniquement
-      - name: resume
-        label: Résumé (une phrase)
+      - name: texte
+        label: Texte
         widget: text
-        required: true
-      - name: certifiante
-        label: Formation certifiante
-        widget: boolean
         required: false
-        default: false
+      - name: lien
+        label: Lien
+        widget: string
+        hint: 'Ex. #actualite-prix-excellence-ita'
+        required: false
       - name: icone
         label: Pictogramme
         widget: select
         required: false
-        options: &id001
+        options: &id003
         - award
         - gavel
         - landmark
@@ -145,82 +147,6 @@ collections:
         - badge-check
         - map-pin
         - medal
-        default: award
-      - name: photo
-        label: Photo
-        widget: image
-        required: false
-        choose_url: false
-      - &id002
-        name: cadrage
-        label: Cadrage de la photo
-        widget: string
-        hint: 'Point de la photo à garder visible : « 50% 30% » = centré, plutôt vers le haut. Laissez vide si vous ne savez pas.'
-        required: false
-      - name: publics
-        label: Publics
-        widget: select
-        required: false
-        multiple: true
-        options:
-        - label: Administrateurs
-          value: adm
-        - label: Dirigeants
-          value: dir
-        - label: Banque et assurance
-          value: fin
-      - name: introduction
-        label: Présentation (paragraphes)
-        widget: list
-        required: false
-        field:
-          name: paragraphe
-          label: Paragraphe
-          widget: text
-          required: false
-      - name: public_cible
-        label: À qui s'adresse la formation
-        widget: list
-        required: false
-      - name: titre_competences
-        label: Titre de la liste de compétences
-        widget: string
-        hint: 'Par défaut : « Ce que vous saurez faire ».'
-        required: false
-      - name: competences
-        label: Compétences développées
-        widget: list
-        required: false
-      - name: infos
-        label: Informations pratiques
-        widget: list
-        required: false
-        fields:
-        - name: icone
-          label: Pictogramme
-          widget: select
-          required: false
-          options: *id001
-        - name: libelle
-          label: Intitulé
-          widget: string
-          required: false
-        - name: valeur
-          label: Valeur
-          widget: string
-          required: false
-      - name: formations_liees
-        label: Formations liées
-        widget: relation
-        required: false
-        multiple: true
-        collection: catalogue
-        file: formations
-        value_field: formations.*.id
-        search_fields:
-        - formations.*.titre
-        display_fields:
-        - formations.*.titre
 - name: actualites
   label: Actualités et Notes
   icon: newspaper
@@ -233,7 +159,10 @@ collections:
       label: Actualités
       widget: list
       required: false
-      summary: '{{fields.date}} · {{fields.titre}}'
+      summary: '{{fields.date | date("DD/MM/YYYY")}} · {{fields.titre}}'
+      thumbnail: photo
+      label_singular: actualité
+      add_to_top: true
       fields:
       - name: titre
         label: Titre
@@ -279,7 +208,12 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - &id004
+        name: cadrage
+        label: Cadrage de la photo
+        widget: string
+        hint: 'Point de la photo à garder visible : « 50% 30% » = centré, plutôt vers le haut. Laissez vide si vous ne savez pas.'
+        required: false
       - name: citation
         label: Citation mise en avant
         widget: text
@@ -304,8 +238,8 @@ collections:
         collection: catalogue
         file: formations
         value_field: formations.*.id
-        search_fields: *id003
-        display_fields: *id004
+        search_fields: *id001
+        display_fields: *id002
       - name: galerie
         label: Photos de l'article
         widget: list
@@ -330,9 +264,124 @@ collections:
         - label: Annonce du Certificat
           value: cert
       hint: Une actualité datée dans le futur ne s'affiche qu'à partir de cette date.
+- name: catalogue
+  label: Formations
+  icon: school
+  files:
+  - name: formations
+    label: Catalogue des formations
+    file: content/formations.json
+    fields:
+    - name: formations
+      label: Formations
+      widget: list
+      required: false
+      summary: '{{fields.titre}}'
+      thumbnail: photo
+      label_singular: formation
+      fields:
+      - name: titre
+        label: Nom de la formation
+        widget: string
+        required: true
+      - name: id
+        label: Adresse de la page
+        widget: string
+        hint: Mots en minuscules séparés par des tirets, sans accents. Ne la changez plus une fois publiée.
+        required: true
+        pattern:
+        - ^[a-z0-9-]+$
+        - Minuscules, chiffres et tirets uniquement
+      - name: resume
+        label: Résumé (une phrase)
+        widget: text
+        required: true
+      - name: certifiante
+        label: Formation certifiante
+        widget: boolean
+        required: false
+        default: false
+      - name: icone
+        label: Pictogramme
+        widget: select
+        required: false
+        options: *id003
+        default: award
+      - name: photo
+        label: Photo
+        widget: image
+        required: false
+        choose_url: false
+      - *id004
+      - name: publics
+        label: Publics
+        widget: select
+        required: false
+        multiple: true
+        options:
+        - label: Administrateurs
+          value: adm
+        - label: Dirigeants
+          value: dir
+        - label: Banque et assurance
+          value: fin
+      - name: introduction
+        label: Présentation (paragraphes)
+        widget: list
+        required: false
+        field:
+          name: paragraphe
+          label: Paragraphe
+          widget: text
+          required: false
+      - name: public_cible
+        label: À qui s'adresse la formation
+        widget: list
+        required: false
+      - name: titre_competences
+        label: Titre de la liste de compétences
+        widget: string
+        hint: 'Par défaut : « Ce que vous saurez faire ».'
+        required: false
+      - name: competences
+        label: Compétences développées
+        widget: list
+        required: false
+      - name: infos
+        label: Informations pratiques
+        widget: list
+        required: false
+        fields:
+        - name: icone
+          label: Pictogramme
+          widget: select
+          required: false
+          options: *id003
+        - name: libelle
+          label: Intitulé
+          widget: string
+          required: false
+        - name: valeur
+          label: Valeur
+          widget: string
+          required: false
+      - name: formations_liees
+        label: Formations liées
+        widget: relation
+        required: false
+        multiple: true
+        collection: catalogue
+        file: formations
+        value_field: formations.*.id
+        search_fields:
+        - formations.*.titre
+        display_fields:
+        - formations.*.titre
+- name: d1
+  divider: true
 - name: pages
   label: Textes des pages
-  icon: description
+  icon: article
   files:
   - name: accueil
     label: Accueil
@@ -375,7 +424,7 @@ collections:
         widget: image
         required: true
         choose_url: false
-      - *id002
+      - *id004
     - name: formations_titre
       label: 'Formations : titre'
       widget: string
@@ -651,7 +700,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
       hint: Le bandeau vert en haut de chaque page.
     - name: agenda
       label: Page « Agenda »
@@ -671,7 +720,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
     - name: actualites
       label: Page « Actualités »
       widget: object
@@ -690,7 +739,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
     - name: a-propos
       label: Page « L'institut »
       widget: object
@@ -709,7 +758,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
     - name: expertises
       label: Page « Domaines d'expertise »
       widget: object
@@ -728,7 +777,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
     - name: diagnostic
       label: Page « Diagnostic »
       widget: object
@@ -747,7 +796,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
     - name: inscription
       label: Page « Inscription »
       widget: object
@@ -766,7 +815,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
     - name: sur-mesure
       label: Page « Formations sur mesure »
       widget: object
@@ -785,7 +834,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
     - name: contact
       label: Page « Contact »
       widget: object
@@ -804,7 +853,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
     - name: trouver-un-administrateur
       label: Page « Trouver un administrateur »
       widget: object
@@ -823,7 +872,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
     - name: mediatheque
       label: Page « Médiathèque »
       widget: object
@@ -842,7 +891,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
     - name: mentions-legales
       label: Page « Mentions légales »
       widget: object
@@ -861,7 +910,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
     - name: confidentialite
       label: Page « Confidentialité »
       widget: object
@@ -880,7 +929,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
 - name: pages-libres
   label: Nouvelles pages
   icon: note_add
@@ -894,6 +943,8 @@ collections:
       widget: list
       required: false
       summary: '{{fields.titre}}'
+      thumbnail: photo
+      label_singular: page
       fields:
       - name: titre
         label: Titre de la page
@@ -916,7 +967,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id002
+      - *id004
       - name: menu
         label: Afficher dans le menu principal
         widget: boolean
@@ -1137,6 +1188,7 @@ collections:
       widget: list
       required: false
       summary: '{{fields.titre}}'
+      label_singular: domaine
       fields:
       - name: titre
         label: Titre
@@ -1161,7 +1213,7 @@ collections:
         label: Pictogramme
         widget: select
         required: false
-        options: *id001
+        options: *id003
       - name: formation
         label: Formation associée
         widget: relation
@@ -1169,8 +1221,8 @@ collections:
         collection: catalogue
         file: formations
         value_field: formations.*.id
-        search_fields: *id003
-        display_fields: *id004
+        search_fields: *id001
+        display_fields: *id002
       - name: points
         label: Points clés
         widget: list
@@ -1197,6 +1249,8 @@ collections:
       widget: list
       required: false
       summary: '{{fields.legende}}'
+      thumbnail: photo
+      label_singular: photo
       fields:
       - name: photo
         label: Photo
@@ -1216,6 +1270,8 @@ collections:
       widget: list
       required: false
       summary: '{{fields.nom}}'
+      thumbnail: logo
+      label_singular: partenaire
       fields:
       - name: nom
         label: Nom
@@ -1234,42 +1290,11 @@ collections:
         label: Lien (facultatif)
         widget: string
         required: false
-  - name: evenements
-    label: Événements (agenda)
-    file: content/evenements.json
-    fields:
-    - name: evenements
-      label: Événements
-      widget: list
-      required: false
-      summary: '{{fields.titre}}'
-      fields:
-      - name: periode
-        label: Date ou période
-        widget: string
-        hint: Ex. « Septembre 2026 »
-        required: true
-      - name: titre
-        label: Titre
-        widget: string
-        required: true
-      - name: texte
-        label: Texte
-        widget: text
-        required: false
-      - name: lien
-        label: Lien
-        widget: string
-        hint: 'Ex. #actualite-prix-excellence-ita'
-        required: false
-      - name: icone
-        label: Pictogramme
-        widget: select
-        required: false
-        options: *id001
+- name: d2
+  divider: true
 - name: reglages
-  label: Coordonnées
-  icon: call
+  label: Réglages
+  icon: settings
   files:
   - name: coordonnees
     label: Coordonnées et pied de page
@@ -1315,3 +1340,5 @@ collections:
       widget: string
       hint: Par exemple https://imads.goatcounter.com/count. Laissez vide pour ne rien mesurer.
       required: false
+editor:
+  preview: false

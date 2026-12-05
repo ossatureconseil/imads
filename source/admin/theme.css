@@ -185,7 +185,7 @@ main#collection-container>[role=toolbar] h2{text-align:left!important;margin:0!i
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* ---------- Bouton « Tableau de bord » dans la barre du haut ---------- */
+/* ---------- Bouton « Accueil » dans la barre du haut ---------- */
 .tb-home{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;margin-right:8px;border:0;border-radius:10px;background:rgb(255 255 255 / 7%);color:#dfe9e1;font:600 14px/1 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
 .tb-home:hover{background:rgb(255 255 255 / 13%);color:#fff}
 .tb-home.on{background:#fff;color:var(--i-deep)}
@@ -193,7 +193,7 @@ main#collection-container>[role=toolbar] h2{text-align:left!important;margin:0!i
 .tb-home:focus-visible,#tb :focus-visible{outline:3px solid rgb(242 183 5 / 70%);outline-offset:2px}
 @media (max-width:760px){.tb-home span:last-child{display:none}.tb-home{padding:0 10px;margin:0}}
 
-/* ---------- Tableau de bord ---------- */
+/* ---------- Page d’accueil de l’espace ---------- */
 #tb{position:fixed;left:0;right:0;top:64px;bottom:0;z-index:20;overflow:auto;background:var(--i-canvas);color:var(--i-ink);font-family:"Hanken Grotesk",system-ui,sans-serif}
 #tb[hidden]{display:none}
 #tb a,#tb a *{text-decoration:none}

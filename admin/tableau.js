@@ -1,4 +1,4 @@
-/* Tableau de bord de l'espace de gestion IMADS */
+/* Page d'accueil de l'espace de gestion IMADS */
 (()=>{
 const REPO='ossatureconseil/imads',SITE='../';
 const E=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -17,13 +17,13 @@ const ADD=[
  {k:'form',t:'Ajouter une formation',s:'Une nouvelle formation au catalogue',i:'school',h:'#/collections/catalogue/entries/formations',b:'formation'},
  {k:'photo',t:'Ajouter des photos',s:'À la médiathèque du site',i:'add_photo_alternate',h:'#/collections/institut/entries/mediatheque',b:'photo'}];
 const EDIT=[
- {t:'Textes de l’accueil',i:'home',h:'#/collections/pages/entries/accueil'},
+ {t:'Textes de la page d’accueil du site',i:'web',h:'#/collections/pages/entries/accueil'},
  {t:'Haut des pages (titres et photos)',i:'view_day',h:'#/collections/pages/entries/bandeaux'},
  {t:'Textes de « L’institut »',i:'apartment',h:'#/collections/pages/entries/a-propos'},
  {t:'Catalogue des formations',i:'menu_book',h:'#/collections/catalogue/entries/formations'},
  {t:'Partenaires',i:'handshake',h:'#/collections/institut/entries/partenaires'},
  {t:'Coordonnées et pied de page',i:'call',h:'#/collections/reglages/entries/coordonnees'}];
-const MSG=[[/sessions/,'Agenda : sessions'],[/evenements/,'Agenda : événements'],[/actualites|liste/,'Actualités'],[/formations/,'Catalogue des formations'],[/accueil/,'Textes de l’accueil'],[/a-propos/,'Textes de « L’institut »'],[/commun/,'Encadrés communs'],[/bandeaux/,'Haut des pages'],[/coordonnees|reglages/,'Coordonnées'],[/mediatheque/,'Médiathèque'],[/partenaires/,'Partenaires'],[/expertises/,'Domaines d’expertise'],[/Photo ajoutée/,'Photo ajoutée'],[/Photo supprimée/,'Photo supprimée']];
+const MSG=[[/sessions/,'Agenda : sessions'],[/evenements/,'Agenda : événements'],[/actualites|liste/,'Actualités'],[/formations/,'Catalogue des formations'],[/accueil/,'Textes de la page d’accueil du site'],[/a-propos/,'Textes de « L’institut »'],[/commun/,'Encadrés communs'],[/bandeaux/,'Haut des pages'],[/coordonnees|reglages/,'Coordonnées'],[/mediatheque/,'Médiathèque'],[/partenaires/,'Partenaires'],[/expertises/,'Domaines d’expertise'],[/Photo ajoutée/,'Photo ajoutée'],[/Photo supprimée/,'Photo supprimée']];
 const label=m=>{for(const[r,l]of MSG)if(r.test(m))return l;return m.replace(/^(Mise à jour|Ajout|Suppression) : /,'')};
 const verb=m=>/^Ajout/.test(m)?'Ajout':/^Suppression/.test(m)?'Suppression':/^Photo/.test(m)?'Photos':'Modification';
 
@@ -34,7 +34,7 @@ const user=()=>{try{const u=JSON.parse(localStorage.getItem('sveltia-cms.user')|
 function go(h,b){hide();location.hash=h;if(!b)return;const t0=Date.now();const iv=setInterval(()=>{const btn=[...document.querySelectorAll('.content-editor button')].find(x=>{const t=x.textContent.replace(/[\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().toLowerCase();return t==='add ajouter '+b||t==='ajouter '+b||t==='add add '+b||t==='add '+b});if(btn){clearInterval(iv);setTimeout(()=>btn.click(),150)}else if(Date.now()-t0>8000)clearInterval(iv)},200)}
 
 function build(){
- root=document.createElement('div');root.id='tb';root.hidden=true;root.setAttribute('role','region');root.setAttribute('aria-label','Tableau de bord');
+ root=document.createElement('div');root.id='tb';root.hidden=true;root.setAttribute('role','region');root.setAttribute('aria-label','Accueil de l’espace de gestion');
  const n=user().split(' ')[0];const d=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  root.innerHTML=`<div class="tb-in">
  <header class="tb-hd"><div><p class="tb-date">${E(d.charAt(0).toUpperCase()+d.slice(1))}</p><h1>${n?'Bonjour '+E(n):'Bonjour'}</h1><p class="tb-lead">Voici l’état du site de l’IMADS et les actions les plus courantes.</p></div>
@@ -99,6 +99,6 @@ function mark(on){const b=document.getElementById('tb-home');if(b)b.classList.to
 addEventListener('resize',place);
 addEventListener('hashchange',()=>{if(Date.now()-autoT<5000)return;if(root&&!root.hidden)hide()});
 setInterval(()=>{document.querySelectorAll('[role=status].sui,.sui.infobar,[class*=infobar]').forEach(x=>{if(/Sveltia CMS|Change Language|available in English/i.test(x.textContent))x.style.display='none'});const tb=TB();if(!tb){if(root&&!root.hidden)hide();return}
- if(!document.getElementById('tb-home')){const g=tb.querySelector('.buttons');if(g){const b=document.createElement('button');b.id='tb-home';b.type='button';b.className='tb-home';b.title='Tableau de bord';b.setAttribute('aria-label','Tableau de bord');b.innerHTML=I('space_dashboard')+'<span>Tableau de bord</span>';b.onclick=()=>show();const logo=g.querySelector('button:has(>img.logo)');(logo||g.firstChild)?.after(b);mark(root&&!root.hidden)}}
+ if(!document.getElementById('tb-home')){const g=tb.querySelector('.buttons');if(g){const b=document.createElement('button');b.id='tb-home';b.type='button';b.className='tb-home';b.title='Accueil';b.setAttribute('aria-label','Accueil');b.innerHTML=I('home')+'<span>Accueil</span>';b.onclick=()=>show();const logo=g.querySelector('button:has(>img.logo)');(logo||g.firstChild)?.after(b);mark(root&&!root.hidden)}}
  if(!shown){shown=true;if(!start||/^#\/?$/.test(start)||/^#\/collections\/agenda\/?$/.test(start)){autoT=Date.now();show()}}},300);
 })();

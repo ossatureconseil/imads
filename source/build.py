@@ -19,7 +19,7 @@ const fetchC=()=>{const C={pages:{}};return Promise.all(CN.map(n=>fetch('content
 /* le contenu intégré s'affiche tout de suite ; s'il a changé depuis (espace de gestion), la page se met à jour une fois */
 function loadC(){if(!/^https?:/.test(location.protocol)||/[?&]statique\\b/.test(location.search))return Promise.resolve(C0);let cur=C0;try{const s=JSON.parse(sessionStorage.getItem('imads-contenu')||'null');if(s&&s.base===H0)cur=s.C}catch(e){}
 const chk=()=>fetchC().then(F=>{if(NORM(F)!==NORM(cur)){try{sessionStorage.setItem('imads-contenu',JSON.stringify({base:H0,C:F}))}catch(e){return}location.reload()}}).catch(()=>{});
-setTimeout(()=>(window.requestIdleCallback||(f=>f()))(chk),1500);return Promise.resolve(cur)}
+setTimeout(chk,300);return Promise.resolve(cur)}
 loadC().then(C=>{
 """ % (c0,json.dumps(names),h0)
 js=open(R+'src/icons.js').read()+'\n'+loader+open(R+'src/data.js').read()+'\n'+open(R+'src/app.js').read()+'\n});'

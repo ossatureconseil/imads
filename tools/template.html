@@ -917,6 +917,11 @@ body.hasbar .ft{padding-bottom:84px}
 .ferr a{color:inherit}
 /* stabilité de mise en page : le pied de page ne remonte pas avant l'affichage du contenu */
 #app{min-height:100vh}
+.ck input[type=checkbox],.fld .ck input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.5px solid #8a978c;border-radius:5px;background:#fff center/15px no-repeat;cursor:pointer;transition:background-color .15s,border-color .15s}
+.ck input[type=checkbox]:hover{border-color:var(--vert)}
+.ck input[type=checkbox]:checked{background-color:var(--vert);border-color:var(--vert);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.ck input[type=checkbox]:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.ck input[type=checkbox][aria-invalid=true]{border-color:#b3261e}
 </style>
 </head>
 <body>

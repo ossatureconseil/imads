@@ -29,7 +29,7 @@ const verb=m=>/^Ajout/.test(m)?'Ajout':/^Suppression/.test(m)?'Suppression':/^Ph
 
 const TB=()=>document.querySelector('.bottom-navigation [role=toolbar]')||document.querySelector('[role=toolbar][aria-label=Globale],[role=toolbar][aria-label=Global]');
 let root,shown=false,autoT=0;const start=location.hash;
-const user=()=>{try{const u=JSON.parse(localStorage.getItem('sveltia-cms.user')||'null');return u&&(u.name||u.login)||''}catch(e){return''}};
+const user=()=>{try{const u=JSON.parse(localStorage.getItem('sveltia-cms.user')||'null');return u&&u.name||''}catch(e){return''}};
 
 function go(h,b){hide();location.hash=h;if(!b)return;const t0=Date.now();const iv=setInterval(()=>{const btn=[...document.querySelectorAll('.content-editor button')].find(x=>{const t=x.textContent.replace(/[\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().toLowerCase();return t==='add ajouter '+b||t==='ajouter '+b||t==='add add '+b||t==='add '+b});if(btn){clearInterval(iv);setTimeout(()=>btn.click(),150)}else if(Date.now()-t0>8000)clearInterval(iv)},200)}
 

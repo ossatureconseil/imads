@@ -291,3 +291,20 @@ html.tb-on [role=toolbar] .select-button[aria-checked=true] .icon{color:var(--i-
 .content-editor .toolbar.bottom.add{background:#fff!important;border-top:1px solid var(--i-line);box-shadow:0 -8px 14px -12px rgb(16 32 22 / 30%);z-index:2}
 .content-editor .toolbar.top{background:#fff!important;border-bottom:1px solid var(--i-line);z-index:2}
 #tb h1:focus{outline:none}
+
+/* ---------- Accueil : pages, fiches, réglages ---------- */
+[role=toolbar][aria-label=Globale] .select-button-group,.bottom-navigation .select-button-group{display:none!important}
+.bottom-navigation .buttons{display:flex!important;justify-content:center;gap:12px}
+.tb-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.tb-group h2{margin:0}
+.tb-gs{margin:4px 0 14px;color:var(--i-muted);font-size:14px}
+.tb-gl{display:grid;gap:2px}
+.tb-group .tb-e{padding:10px 10px;align-items:center}
+.tb-group .tb-e span:nth-child(2){flex:1;min-width:0}
+.tb-group .tb-e b{display:block;font-size:15px;font-weight:600;color:var(--i-ink)}
+.tb-group .tb-e small{display:block;font-size:13px;color:var(--i-muted);margin-top:1px}
+.tb-group .tb-e .material-symbols-outlined:first-child{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--i-tint);color:var(--i-green)}
+.tb-n{font-style:normal;font-size:12.5px;font-weight:700;color:var(--i-green2);background:var(--i-tint);border-radius:20px;padding:2px 9px;min-width:26px;text-align:center}
+.tb-n:empty{display:none}
+@media (max-width:1100px){.tb-groups{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.tb-groups{grid-template-columns:1fr}}

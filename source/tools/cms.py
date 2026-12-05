@@ -101,8 +101,8 @@ open(AD+'index.html','w').write('''<!doctype html>
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="theme.css?v=7">
-<script src="tableau.js?v=7"></script>
+<link rel="stylesheet" href="theme.css?v=8">
+<script src="tableau.js?v=8"></script>
 <script>try{const p=JSON.parse(localStorage.getItem("sveltia-cms.prefs")||"{}");if(!p.locale||p.locale==="auto"){p.locale="fr";localStorage.setItem("sveltia-cms.prefs",JSON.stringify(p))}}catch(e){}</script>
 <script>(()=>{const h=document.documentElement,f=()=>{if(h.dataset.theme!=="light")h.dataset.theme="light"};f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["data-theme"]})})()</script>
 </head>

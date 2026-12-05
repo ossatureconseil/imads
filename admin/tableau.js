@@ -17,13 +17,25 @@ const ADD=[
  {k:'page',t:'Créer une page',s:'Une page nouvelle, construite par blocs',i:'note_add',h:'#/collections/pages-libres/entries/liste',b:'page'},
  {k:'form',t:'Ajouter une formation',s:'Une nouvelle formation au catalogue',i:'school',h:'#/collections/catalogue/entries/formations',b:'formation'},
  {k:'photo',t:'Ajouter des photos',s:'À la médiathèque du site',i:'add_photo_alternate',h:'#/collections/institut/entries/mediatheque',b:'photo'}];
-const EDIT=[
- {t:'Textes de la page d’accueil du site',i:'web',h:'#/collections/pages/entries/accueil'},
- {t:'Haut des pages (titres et photos)',i:'view_day',h:'#/collections/pages/entries/bandeaux'},
- {t:'Textes de « L’institut »',i:'apartment',h:'#/collections/pages/entries/a-propos'},
- {t:'Catalogue des formations',i:'menu_book',h:'#/collections/catalogue/entries/formations'},
- {t:'Partenaires',i:'handshake',h:'#/collections/institut/entries/partenaires'},
- {t:'Coordonnées et pied de page',i:'call',h:'#/collections/reglages/entries/coordonnees'}];
+const GROUPS=[
+ {t:'Pages du site',s:'Les textes et photos de chaque page',items:[
+  {t:'Page d’accueil',s:'Bannière, sections et boutons',i:'home',h:'#/collections/pages/entries/accueil'},
+  {t:'Page « L’institut »',s:'Mission, valeurs, histoire',i:'apartment',h:'#/collections/pages/entries/a-propos'},
+  {t:'Haut de chaque page',s:'Titre, texte et photo du bandeau',i:'view_day',h:'#/collections/pages/entries/bandeaux'},
+  {t:'Encadrés communs',s:'Blocs repris sur plusieurs pages',i:'dashboard',h:'#/collections/pages/entries/commun'},
+  {t:'Pages créées par l’IMADS',s:'Vos pages supplémentaires',i:'note_add',h:'#/collections/pages-libres/entries/liste',n:['pages-libres','pages']}]},
+ {t:'Fiches',s:'Formations, dates, actualités et contenus',items:[
+  {t:'Formations',s:'Le catalogue',i:'school',h:'#/collections/catalogue/entries/formations',n:['formations','formations']},
+  {t:'Sessions',s:'Les dates de formation',i:'event',h:'#/collections/agenda/entries/sessions',n:['sessions','sessions']},
+  {t:'Événements',s:'Conférences, remises de prix',i:'campaign',h:'#/collections/agenda/entries/evenements',n:['evenements','evenements']},
+  {t:'Actualités et Notes',s:'Articles et annonces',i:'newspaper',h:'#/collections/actualites/entries/liste',n:['actualites','actualites']},
+  {t:'Domaines d’expertise',s:'Les six domaines',i:'category',h:'#/collections/institut/entries/expertises',n:['expertises','expertises']},
+  {t:'Partenaires',s:'Logos et présentations',i:'handshake',h:'#/collections/institut/entries/partenaires',n:['partenaires','partenaires']},
+  {t:'Médiathèque',s:'Photos des événements',i:'photo_library',h:'#/collections/institut/entries/mediatheque',n:['mediatheque','photos']}]},
+ {t:'Réglages',s:'Informations générales et fichiers',items:[
+  {t:'Coordonnées et pied de page',s:'Téléphones, e-mail, adresse',i:'call',h:'#/collections/reglages/entries/coordonnees'},
+  {t:'Photos et fichiers',s:'Toutes les images envoyées',i:'perm_media',h:'#/assets'},
+  {t:'Brouillons à publier',s:'Modifications en attente',i:'edit_note',h:'#/workflow'}]}];
 const MSG=[[/sessions/,'Agenda : sessions'],[/evenements/,'Agenda : événements'],[/actualites|liste/,'Actualités'],[/formations/,'Catalogue des formations'],[/accueil/,'Textes de la page d’accueil du site'],[/a-propos/,'Textes de « L’institut »'],[/commun/,'Encadrés communs'],[/bandeaux/,'Haut des pages'],[/coordonnees|reglages/,'Coordonnées'],[/mediatheque/,'Médiathèque'],[/partenaires/,'Partenaires'],[/expertises/,'Domaines d’expertise'],[/Photo ajoutée/,'Photo ajoutée'],[/Photo supprimée/,'Photo supprimée']];
 const label=m=>{for(const[r,l]of MSG)if(r.test(m))return l;return m.replace(/^(Mise à jour|Ajout|Suppression) : /,'')};
 const verb=m=>/^Ajout/.test(m)?'Ajout':/^Suppression/.test(m)?'Suppression':/^Photo/.test(m)?'Photos':'Modification';
@@ -49,10 +61,10 @@ function build(){
   <a class="tb-kpi" href="#/collections/actualites/entries/liste" data-kpi="actus"><span class="tb-kl">${I('newspaper')}Actualités en ligne</span><strong>…</strong><span class="tb-ks"></span></a>
   <a class="tb-kpi" href="#/workflow" data-kpi="brouillons"><span class="tb-kl">${I('edit_note')}Brouillons à publier</span><strong>…</strong><span class="tb-ks"></span></a>
  </section>
+ <div class="tb-groups">${GROUPS.map(g=>`<section class="tb-card tb-group"><h2>${E(g.t)}</h2><p class="tb-gs">${E(g.s)}</p><div class="tb-gl">${g.items.map(e=>`<a href="${e.h}" class="tb-e">${I(e.i)}<span><b>${E(e.t)}</b><small>${E(e.s)}</small></span>${e.n?`<em class="tb-n" data-n="${e.n.join(':')}"></em>`:''}${I('chevron_right')}</a>`).join('')}</div></section>`).join('')}</div>
  <div class="tb-grid">
   <section class="tb-card tb-actions"><h2>Que voulez-vous faire ?</h2>
    <div class="tb-add">${ADD.map(a=>`<button type="button" class="tb-a" data-k="${a.k}"><span class="tb-ai">${I(a.i)}</span><span><b>${E(a.t)}</b><small>${E(a.s)}</small></span></button>`).join('')}</div>
-   <h3>Modifier</h3><div class="tb-edit">${EDIT.map(e=>`<a href="${e.h}" class="tb-e">${I(e.i)}<span>${E(e.t)}</span>${I('chevron_right')}</a>`).join('')}</div>
   </section>
   <div class="tb-side">
    <section class="tb-card"><div class="tb-ch"><h2>Prochaines sessions</h2><a href="#/collections/agenda/entries/sessions">Tout voir</a></div><ul class="tb-list" id="tb-sess"><li class="tb-empty">Chargement…</li></ul></section>
@@ -73,6 +85,7 @@ const setK=(k,v,s,off)=>{const el=root.querySelector(`[data-kpi="${k}"]`);el.que
 
 async function load(){
  const T=today();
+ root.querySelectorAll('.tb-n').forEach(el=>{const[f,k]=el.dataset.n.split(':');J(SITE+'content/'+f+'.json').then(d=>{const n=(d[k]||[]).filter(Boolean).length;el.textContent=n}).catch(()=>{})});
  J(SITE+'content/sessions.json').then(async d=>{
   let F={};try{(await J(SITE+'content/formations.json')).formations.forEach(f=>F[f.id]=f.titre)}catch(e){}
   const up=(d.sessions||[]).filter(s=>s&&s.date&&String(s.date).slice(0,10)>=T).sort((a,b)=>a.date>b.date?1:-1);
@@ -99,9 +112,10 @@ function show(){if(!root)build();place();root.hidden=false;document.documentElem
 function hide(){if(root){root.hidden=true;document.documentElement.classList.remove('tb-on');INERT(false);mark(false)}}
 function mark(on){const b=document.getElementById('tb-home');if(b)b.classList.toggle('on',on)}
 addEventListener('resize',place);
-addEventListener('hashchange',()=>{if(skip1&&/^#\/collections\/agenda\/?$/.test(location.hash)){skip1=false;return}skip1=false;if(root&&!root.hidden)hide()});
+const isList=h=>/^#\/collections\/[^/]+\/?$/.test(h)||/^#\/collections\/?$/.test(h)||h===''||h==='#'||h==='#/';
+addEventListener('hashchange',()=>{if(isList(location.hash)){show();return}if(skip1&&/^#\/collections\/agenda\/?$/.test(location.hash)){skip1=false;return}skip1=false;if(root&&!root.hidden)hide()});
 setInterval(()=>{document.querySelectorAll('[role=menuitem]').forEach(x=>{if(/^Raccourcis clavier/.test(x.textContent.trim()))x.style.display='none'});document.querySelectorAll('[role=status].sui,.sui.infobar,[class*=infobar]').forEach(x=>{if(/disponible sur mobile|available in English|Change Language|available on mobile/i.test(x.textContent))x.style.display='none'});const tb=TB();if(!tb){if(root&&!root.hidden)hide();return}
  if(!document.getElementById('tb-home')){const g=tb.querySelector('.buttons');if(g){const b=document.createElement('button');b.id='tb-home';b.type='button';b.className='tb-home';b.title='Accueil';b.setAttribute('aria-label','Accueil');b.innerHTML=I('home')+'<span>Accueil</span>';b.onclick=()=>show();const logo=g.querySelector('button:has(>img.logo)');(logo||g.firstChild)?.after(b);mark(root&&!root.hidden)}}
  if(!document.getElementById('tb-addbtn')){const cr=tb.querySelector('[aria-label^="Créer"]');if(cr){const a=document.createElement('button');a.id='tb-addbtn';a.type='button';a.className='tb-addbtn';a.innerHTML=I('add')+'<span>Ajouter</span>';a.onclick=e=>{e.stopPropagation();show();setTimeout(()=>root.querySelector('#tb-plus').click(),60)};cr.before(a)}}
- if(!shown){shown=true;if(!start||/^#\/?$/.test(start)||/^#\/collections\/agenda\/?$/.test(start)){skip1=true;show()}}},300);
+ if(!shown){shown=true;if(isList(start)){skip1=true;show()}}else if(root&&root.hidden&&isList(location.hash))show();},300);
 })();

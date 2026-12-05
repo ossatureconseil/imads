@@ -1,13 +1,14 @@
 /* Page d'accueil de l'espace de gestion IMADS */
 (()=>{
-const REPO='ossatureconseil/imads',SITE='../';
+let REPO='ossatureconseil/imads';const SITE='../';fetch(SITE+'site.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&j.repo)REPO=j.repo}).catch(()=>{});
 const E=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const I=n=>`<span class="material-symbols-outlined" aria-hidden="true">${n}</span>`;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const fr=s=>{if(!s)return'';const d=new Date(String(s).slice(0,10)+'T12:00:00');return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})};
-const frc=s=>{const d=new Date(String(s).slice(0,10)+'T12:00:00');return{j:d.getDate(),m:d.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')}};
+const fr=s=>{if(!s)return'';const d=new Date(String(s).slice(0,10)+'T12:00:00');if(isNaN(d))return'';return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})};
+const frc=s=>{const d=new Date(String(s).slice(0,10)+'T12:00:00');if(isNaN(d))return{j:'',m:''};return{j:d.getDate(),m:d.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')}};
 const ago=s=>{const m=Math.round((Date.now()-new Date(s))/60000);if(m<2)return"à l'instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);if(h<24)return`il y a ${h} h`;const j=Math.round(h/24);return j<2?'hier':j<31?`il y a ${j} jours`:fr(s)};
 const J=async(u,o)=>{const r=await fetch(u,Object.assign({cache:'no-store'},o));if(!r.ok)throw new Error(r.status);return r.json()};
+const JG=async u=>{const k='tb:'+u;try{const c=JSON.parse(sessionStorage.getItem(k)||'null');if(c&&Date.now()-c.t<120000)return c.v}catch(e){}const v=await J(u);try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),v}))}catch(e){}return v};
 
 const ADD=[
  {k:'session',t:'Ajouter une session',s:'Une date de formation dans l’agenda',i:'calendar_add_on',h:'#/collections/agenda/entries/sessions',b:'session'},
@@ -28,7 +29,7 @@ const label=m=>{for(const[r,l]of MSG)if(r.test(m))return l;return m.replace(/^(M
 const verb=m=>/^Ajout/.test(m)?'Ajout':/^Suppression/.test(m)?'Suppression':/^Photo/.test(m)?'Photos':'Modification';
 
 const TB=()=>document.querySelector('.bottom-navigation [role=toolbar]')||document.querySelector('[role=toolbar][aria-label=Globale],[role=toolbar][aria-label=Global]');
-let root,shown=false,autoT=0;const start=location.hash;
+let root,shown=false,skip1=false;const start=location.hash;
 const user=()=>{try{const u=JSON.parse(localStorage.getItem('sveltia-cms.user')||'null');return u&&u.name||''}catch(e){return''}};
 
 function go(h,b){hide();location.hash=h;if(!b)return;const t0=Date.now();const iv=setInterval(()=>{const btn=[...document.querySelectorAll('.content-editor button')].find(x=>{const t=x.textContent.replace(/[\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().toLowerCase();return t==='add ajouter '+b||t==='ajouter '+b||t==='add add '+b||t==='add '+b});if(btn){clearInterval(iv);setTimeout(()=>btn.click(),150)}else if(Date.now()-t0>8000)clearInterval(iv)},200)}
@@ -37,7 +38,7 @@ function build(){
  root=document.createElement('div');root.id='tb';root.hidden=true;root.setAttribute('role','region');root.setAttribute('aria-label','Accueil de l’espace de gestion');
  const n=user().split(' ')[0];const d=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  root.innerHTML=`<div class="tb-in">
- <header class="tb-hd"><div><p class="tb-date">${E(d.charAt(0).toUpperCase()+d.slice(1))}</p><h1>${n?'Bonjour '+E(n):'Bonjour'}</h1><p class="tb-lead">Voici l’état du site de l’IMADS et les actions les plus courantes.</p></div>
+ <header class="tb-hd"><div><p class="tb-date">${E(d.charAt(0).toUpperCase()+d.slice(1))}</p><h1 tabindex="-1">${n?'Bonjour '+E(n):'Bonjour'}</h1><p class="tb-lead">Voici l’état du site de l’IMADS et les actions les plus courantes.</p></div>
  <div class="tb-hda"><a class="tb-btn ghost" href="${SITE}" target="_blank" rel="noopener">${I('open_in_new')}Voir le site</a>
  <div class="tb-dd"><button class="tb-btn pri" type="button" aria-expanded="false" aria-haspopup="true" id="tb-plus">${I('add')}Ajouter</button>
  <div class="tb-menu" role="menu" hidden>${ADD.map(a=>`<button type="button" role="menuitem" data-k="${a.k}">${I(a.i)}${E(a.t)}</button>`).join('')}</div></div></div></header>
@@ -76,7 +77,7 @@ async function load(){
   let F={};try{(await J(SITE+'content/formations.json')).formations.forEach(f=>F[f.id]=f.titre)}catch(e){}
   const up=(d.sessions||[]).filter(s=>s&&s.date&&String(s.date).slice(0,10)>=T).sort((a,b)=>a.date>b.date?1:-1);
   setK('sessions',up.length,up[0]?'Prochaine : '+fr(up[0].date):'Aucune session prévue');
-  root.querySelector('#tb-sess').innerHTML=up.length?up.slice(0,4).map(s=>{const c=frc(s.date);return`<li><span class="tb-cal"><b>${c.j}</b>${E(c.m)}</span><span><b>${E(s.titre||F[s.formation]||s.formation)}</b><small>${E(s.lieu||'Bamako')}</small></span></li>`}).join(''):`<li class="tb-empty">Aucune session à venir. <button type="button" class="tb-link" data-k="session">Ajouter une session</button></li>`;
+  root.querySelector('#tb-sess').innerHTML=up.length?up.slice(0,4).map(s=>{const c=frc(s.date);return`<li><span class="tb-cal"><b>${c.j}</b>${E(c.m)}</span><span><b>${E(s.titre||F[s.formation]||s.formation)}</b>${s.lieu?`<small>${E(s.lieu)}</small>`:''}</span></li>`}).join(''):`<li class="tb-empty">Aucune session à venir. <button type="button" class="tb-link" data-k="session">Ajouter une session</button></li>`;
  }).catch(()=>setK('sessions','—','Indisponible'));
  J(SITE+'content/actualites.json').then(d=>{const on=(d.actualites||[]).filter(n=>n&&n.date&&String(n.date).slice(0,10)<=T).sort((a,b)=>a.date>b.date?-1:1);setK('actus',on.length,on[0]?'Dernière : '+fr(on[0].date):'')}).catch(()=>setK('actus','—','Indisponible'));
  let RG={};try{RG=await J(SITE+'content/reglages.json')}catch(e){}
@@ -86,19 +87,21 @@ async function load(){
   J(b+'/counter/TOTAL.json').then(r=>setK('visites',r.count,'Depuis la mise en route · détails')).catch(()=>setK('visites','—','Compteur public à autoriser',1));
   J(b+'/counter/demande-envoyee.json').then(r=>setK('demandes',r.count,'Formulaires envoyés depuis le site')).catch(()=>setK('demandes','0','Aucune demande comptée pour l’instant'));
  }else{setK('visites','—','Mesure à activer par Ossature',1);setK('demandes','—',mail?'Elles arrivent par e-mail à '+mail:'Mesure à activer par Ossature',1)}
- J(`https://api.github.com/repos/${REPO}/pulls?state=open&per_page=50`).then(p=>{const c=p.filter(x=>/^cms\//.test(x.head?.ref||'')).length;setK('brouillons',c,c?'En attente de publication':'Tout est publié')}).catch(()=>setK('brouillons','—','Indisponible'));
- J(`https://api.github.com/repos/${REPO}/commits?per_page=30`).then(cs=>{
+ JG(`https://api.github.com/repos/${REPO}/pulls?state=open&per_page=50`).then(p=>{const c=p.filter(x=>/^cms\//.test(x.head?.ref||'')).length;setK('brouillons',c,c?'En attente de publication':'Tout est publié')}).catch(()=>setK('brouillons','—','Indisponible'));
+ JG(`https://api.github.com/repos/${REPO}/commits?per_page=30`).then(cs=>{
   const L=cs.map(c=>({m:(c.commit.message||'').split('\n')[0],d:c.commit.author.date})).filter(c=>/^(Mise à jour|Ajout|Suppression) : |^Photo (ajoutée|supprimée)/.test(c.m)).filter((c,i,A)=>!i||label(c.m)+verb(c.m)!==label(A[i-1].m)+verb(A[i-1].m)).slice(0,5);
   root.querySelector('#tb-hist').innerHTML=L.length?L.map(c=>`<li><span class="tb-dot">${I(verb(c.m)==='Ajout'?'add':verb(c.m)==='Suppression'?'remove':verb(c.m)==='Photos'?'image':'edit')}</span><span><b>${E(label(c.m))}</b><small>${E(verb(c.m))} · ${E(ago(c.d))}</small></span></li>`).join(''):'<li class="tb-empty">Aucune modification récente.</li>';
  }).catch(()=>{root.querySelector('#tb-hist').innerHTML='<li class="tb-empty">Historique indisponible pour le moment.</li>'});
 }
 function place(){const tb=TB();if(!tb||!root)return;const r=tb.getBoundingClientRect();if(r.top>innerHeight/2){root.style.top='0';root.style.bottom=(innerHeight-r.top)+'px'}else{root.style.top=r.bottom+'px';root.style.bottom='0'}}
-function show(){if(!root)build();place();root.hidden=false;document.documentElement.classList.add('tb-on');load();root.scrollTop=0;mark(true)}
-function hide(){if(root){root.hidden=true;document.documentElement.classList.remove('tb-on');mark(false)}}
+const INERT=on=>document.querySelectorAll('.page-root,.primary-sidebar,.main-inner').forEach(x=>{if(!root||!root.contains(x))x.inert=on});
+function show(){if(!root)build();place();root.hidden=false;document.documentElement.classList.add('tb-on');INERT(true);load();root.scrollTop=0;mark(true);setTimeout(()=>root.querySelector('h1')?.focus({preventScroll:true}),50)}
+function hide(){if(root){root.hidden=true;document.documentElement.classList.remove('tb-on');INERT(false);mark(false)}}
 function mark(on){const b=document.getElementById('tb-home');if(b)b.classList.toggle('on',on)}
 addEventListener('resize',place);
-addEventListener('hashchange',()=>{if(Date.now()-autoT<5000)return;if(root&&!root.hidden)hide()});
-setInterval(()=>{document.querySelectorAll('[role=status].sui,.sui.infobar,[class*=infobar]').forEach(x=>{if(/Sveltia CMS|Change Language|available in English/i.test(x.textContent))x.style.display='none'});const tb=TB();if(!tb){if(root&&!root.hidden)hide();return}
+addEventListener('hashchange',()=>{if(skip1&&/^#\/collections\/agenda\/?$/.test(location.hash)){skip1=false;return}skip1=false;if(root&&!root.hidden)hide()});
+setInterval(()=>{document.querySelectorAll('[role=menuitem]').forEach(x=>{if(/^Raccourcis clavier/.test(x.textContent.trim()))x.style.display='none'});document.querySelectorAll('[role=status].sui,.sui.infobar,[class*=infobar]').forEach(x=>{if(/disponible sur mobile|available in English|Change Language|available on mobile/i.test(x.textContent))x.style.display='none'});const tb=TB();if(!tb){if(root&&!root.hidden)hide();return}
  if(!document.getElementById('tb-home')){const g=tb.querySelector('.buttons');if(g){const b=document.createElement('button');b.id='tb-home';b.type='button';b.className='tb-home';b.title='Accueil';b.setAttribute('aria-label','Accueil');b.innerHTML=I('home')+'<span>Accueil</span>';b.onclick=()=>show();const logo=g.querySelector('button:has(>img.logo)');(logo||g.firstChild)?.after(b);mark(root&&!root.hidden)}}
- if(!shown){shown=true;if(!start||/^#\/?$/.test(start)||/^#\/collections\/agenda\/?$/.test(start)){autoT=Date.now();show()}}},300);
+ if(!document.getElementById('tb-addbtn')){const cr=tb.querySelector('[aria-label^="Créer"]');if(cr){const a=document.createElement('button');a.id='tb-addbtn';a.type='button';a.className='tb-addbtn';a.innerHTML=I('add')+'<span>Ajouter</span>';a.onclick=e=>{e.stopPropagation();show();setTimeout(()=>root.querySelector('#tb-plus').click(),60)};cr.before(a)}}
+ if(!shown){shown=true;if(!start||/^#\/?$/.test(start)||/^#\/collections\/agenda\/?$/.test(start)){skip1=true;show()}}},300);
 })();

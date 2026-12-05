@@ -19,7 +19,7 @@ Note technique pour toute personne qui reprend le site.
 | `fonts/`, `js/` | Polices et bibliothèque d'animation, hébergées sur le site (aucun appel à un service tiers) |
 | `admin/` | Espace de gestion : `config.yml` (rubriques et champs proposés à l'équipe), habillage IMADS dans `index.html`, Sveltia CMS, ses polices et sa traduction française hébergés sur le site |
 | `source/` | Code source : `src/` (HTML, CSS, JS), `build.py`, `tools/cms.py` |
-| `site.json` | Adresse du site et ouverture aux moteurs de recherche |
+| `site.json` | Adresse du site, dépôt, relais de connexion et ouverture aux moteurs de recherche |
 | `.github/workflows/` | Régénération automatique des pages et veille du site |
 | `option-1/` | Version 1 de la proposition (comparaison) |
 
@@ -28,9 +28,11 @@ Note technique pour toute personne qui reprend le site.
 ```
 python3 source/build.py                    # assemble source/src en source/index.html
 cp source/index.html tools/template.html
-python3 source/tools/cms.py                # si les champs de l'espace de gestion changent
+python3 tools/cms.py                       # régénère admin/config.yml (fait aussi par l'action)
 python3 tools/pages.py                     # régénère les pages, le plan du site et robots.txt
 ```
+
+Règle : le contenu (`content/`) fait foi dans ce dépôt, car l'IMADS le modifie depuis l'espace de gestion. Une copie de travail ne doit jamais l'écraser : toujours récupérer `content/` d'ici avant de reconstruire (c'est ce que fait `source/tools/sync.sh`).
 
 Les contenus sont lus au chargement (`content/*.json`). Une copie de secours est intégrée à la page, au cas où ces fichiers ne répondent pas.
 
@@ -38,19 +40,36 @@ Les contenus sont lus au chargement (`content/*.json`). Une copie de secours est
 
 1. L'espace de gestion enregistre le changement dans `content/` (un commit par modification, avec l'historique complet).
 2. Mode de publication : brouillon, puis « prêt ». La personne peut aussi publier directement.
-3. L'action « Pages par adresse » régénère les titres, descriptions, images de partage et le plan du site, puis relance la publication.
+3. L'action « Pages par adresse » :
+   - donne une adresse aux éléments ajoutés sans adresse (calculée à partir du titre ; les mêmes règles sont appliquées dans le site en attendant) ;
+   - régénère `admin/config.yml`, pour que les listes de pages proposées dans les liens soient à jour ;
+   - régénère les titres, descriptions, images de partage et le plan du site, retire les pages des éléments supprimés, puis relance la publication.
+   Elle tourne aussi chaque nuit, pour mettre en ligne le jour J les actualités datées dans le futur.
 4. Le site en ligne est à jour en une à deux minutes.
+
+## Espace de gestion
+
+- **Accueil :** à l'ouverture, une page d'accueil (`admin/tableau.js`) présente les chiffres du site et les ajouts courants. Elle lit les contenus publiés et l'API publique de GitHub (brouillons ouverts, dernières modifications ; 60 appels par heure et par adresse, résultats gardés 2 minutes).
+- **Habillage :** `admin/theme.css`. Libellés de Sveltia renommés : `admin/locales/fr.json` (liste des changements dans `tools/libelles-espace-gestion.json`, à réappliquer après une mise à jour de Sveltia).
+- **Champs :** pensés sans vocabulaire technique (choix dans des listes, adresses de page automatiques). Les réglages techniques (formulaires, mesure d'audience) sont masqués : ils se modifient directement dans `content/reglages.json` sur GitHub.
+- **Création puis lien :** un élément tout juste créé (formation, actualité) n'est proposé dans les listes de liens qu'après le passage de l'action, environ deux minutes plus tard.
 
 ## Formulaires
 
 - **Sans service configuré :** le formulaire ouvre la messagerie du visiteur, avec la demande pré-remplie et adressée à l'e-mail des Coordonnées.
-- **Avec un service** (Formspree, Web3Forms ou équivalent) : renseigner son adresse dans Coordonnées › « Réception des formulaires ». Les demandes arrivent alors directement par e-mail. Si le service le demande, ajouter aussi la clé publique.
+- **Avec un service** (Formspree, Web3Forms ou équivalent) : renseigner son adresse dans `content/reglages.json`, champ `formulaire_adresse` (et `formulaire_cle` si le service le demande), directement sur GitHub. Les demandes arrivent alors directement par e-mail.
 - **Anti-spam :** un champ piège invisible. Les envois qui le remplissent sont ignorés.
 - **Erreur :** si l'envoi échoue, un message propose le téléphone et l'e-mail de l'institut.
 
 ## Mesure d'audience
 
-Elle est désactivée par défaut. Pour l'activer, renseigner l'adresse GoatCounter (`https://<nom>.goatcounter.com/count`) dans Coordonnées. GoatCounter n'utilise pas de cookie. Il faut alors mentionner la mesure dans la politique de confidentialité.
+Elle est désactivée par défaut. Pour l'activer :
+1. Créer un compte GoatCounter au nom de l'IMADS (gratuit, sans cookie).
+2. Dans ses réglages, autoriser l'affichage public des compteurs : sans cela, la carte « Visites du site » de l'espace de gestion reste vide.
+3. Renseigner `https://<nom>.goatcounter.com/count` dans `content/reglages.json`, champ `mesure_audience`.
+4. Mentionner la mesure dans la politique de confidentialité.
+
+Chaque formulaire envoyé est compté comme l'événement `demande-envoyee` : c'est la carte « Demandes reçues ».
 
 ## Veille
 
@@ -73,7 +92,7 @@ Avant de toucher au nom de domaine, **relever tous les réglages DNS actuels** (
    - les adresses A de GitHub Pages pour le domaine nu.
 
    Ne pas toucher aux enregistrements de messagerie.
-4. Ajouter le nouveau domaine à `ALLOWED_DOMAINS` dans le Worker `cms-auth`.
+4. Ajouter le nouveau domaine à `ALLOWED_DOMAINS` dans le Worker `cms-auth`. Si le dépôt change de compte (transfert à l'IMADS), mettre à jour `repo` dans `site.json` et l'application OAuth GitHub ; l'action régénère alors `admin/config.yml`.
 5. Dans les mentions légales, retirer la mention « maquette » et compléter les informations de l'institut.
 6. Lancer `python3 tools/pages.py`, publier, puis déclarer `sitemap.xml` dans Google Search Console.
 

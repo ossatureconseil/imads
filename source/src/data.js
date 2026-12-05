@@ -2,7 +2,7 @@
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const frD=d=>{if(!d)return'';const[y,m,j]=d.slice(0,10).split('-');return `${+j===1?'1er':+j} ${MOIS[+m-1]} ${y}`};
 const imgKey=p=>{if(!p)return'';const m=String(p).match(/^\/?(?:imads\/)?img\/((?:c-|ita-|h\d)[\w-]*)\.webp$/);return m?m[1]:String(p).replace(/^\/(?=img\/)/,'')};
-const SLUG=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+const SLUG=t=>String(t||'').replace(/[’'`]/g,'').replace(/œ/g,'oe').replace(/Œ/g,'Oe').replace(/æ/g,'ae').replace(/Æ/g,'Ae').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');
 const POSM={haut:'50% 25%',centre:'50% 50%',bas:'50% 75%',gauche:'25% 45%',droite:'75% 40%'};
 const POS=(x,d)=>(x&&POSM[x.position])||(x&&x.cadrage)||d;
 const LK=x=>x?(x.lien_externe||x.lien||''):'';

@@ -15,8 +15,11 @@ TPL = open(os.path.join(ROOT, 'tools', 'template.html'), encoding='utf-8').read(
 
 def slug(t):
     import unicodedata
-    t = unicodedata.normalize('NFD', str(t or '')).encode('ascii', 'ignore').decode().lower()
-    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')[:60]
+    t = re.sub(r"[’'`]", '', str(t or ''))
+    for x, y in (('œ', 'oe'), ('Œ', 'Oe'), ('æ', 'ae'), ('Æ', 'Ae'), ('ß', 'ss')):
+        t = t.replace(x, y)
+    t = ''.join(c for c in unicodedata.normalize('NFD', t) if not unicodedata.combining(c)).lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')[:60].rstrip('-')
 
 
 def fill_ids():
@@ -79,9 +82,8 @@ ban = J('bandeaux', {}) or {}
 acc = (J('pages/accueil', {}) or {})
 SITE = "IMADS"
 HOME_T = "IMADS | Former les administrateurs et dirigeants sociaux"
-HOME_D = ("L'Institut Malien des Administrateurs et Dirigeants Sociaux (IMADS) forme les administrateurs "
-          "et dirigeants aux responsabilités du conseil et de la direction : Certificat d'Administrateur de "
-          "société avec l'IHEM, formations en gouvernance, responsabilité, risques et éthique. Bamako, Mali.")
+HOME_D = ("L'IMADS forme les administrateurs et dirigeants sociaux au Mali : Certificat d'Administrateur "
+          "de société avec l'IHEM et formations en gouvernance.")
 
 
 def clip(t, n=158):
@@ -101,12 +103,12 @@ def photo(p):
 pages = [('accueil', HOME_T, HOME_D, photo('img/h1.webp'))]
 for k, v in ban.items():
     pages.append((k, f"{v.get('titre') or k} | {SITE}", clip(v.get('sous_titre')), photo(v.get('photo'))))
-for f in (J('formations', {}) or {}).get('formations', []):
+for f in [x for x in (J('formations', {}) or {}).get('formations', []) if isinstance(x, dict) and x.get('id') and x.get('titre')]:
     pages.append(('formation-' + f['id'], f"{f['titre']} | {SITE}", clip(f.get('resume') or (f.get('introduction') or [''])[0]), photo(f.get('photo'))))
-for a in (J('actualites', {}) or {}).get('actualites', []):
+for a in [x for x in (J('actualites', {}) or {}).get('actualites', []) if isinstance(x, dict) and x.get('id') and x.get('titre') and x.get('date') and str(x['date'])[:10] <= datetime.date.today().isoformat()]:
     pages.append(('actualite-' + a['id'], f"{a['titre']} | {SITE}", clip(a.get('chapeau')), photo(a.get('photo'))))
-for e in (J('expertises', {}) or {}).get('expertises', []):
-    pages.append(('expertise-' + e['id'], f"{e['titre']} | {SITE}", clip(e.get('resume') or e.get('texte')), photo('img/c-table.webp')))
+for e in [x for x in (J('expertises', {}) or {}).get('expertises', []) if isinstance(x, dict) and x.get('id') and x.get('titre')]:
+    pages.append(('expertise-' + e['id'], f"Expertise : {e['titre']} | {SITE}", clip(' '.join(x for x in [e.get('resume'), e.get('description')] if x) or e.get('texte')), photo('img/c-table.webp')))
 for q in (J('pages-libres', {}) or {}).get('pages', []):
     if q.get('slug'):
         pages.append(('p-' + q['slug'], f"{q.get('titre') or q['slug']} | {SITE}", clip(q.get('sous_titre')), photo(q.get('photo'))))
@@ -175,6 +177,13 @@ for k, t, d, img in pages:
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(head(k, t, d or HOME_D, img))
     written.append(k)
+# retire les pages d'éléments supprimés ou pas encore publiés (seules les pages générées ici sont concernées)
+import shutil
+keep = {path_of(k).strip('/') for k in written}
+for d in os.listdir(ROOT):
+    f = os.path.join(ROOT, d, 'index.html')
+    if d not in keep and os.path.isfile(f) and '<meta name="base"' in open(f, encoding='utf-8').read(4000):
+        shutil.rmtree(os.path.join(ROOT, d))
 open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(
     head('accueil', 'Page introuvable | IMADS', HOME_D, None, robots='noindex'))
 

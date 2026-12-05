@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths: ['content/**', 'site.json', 'tools/**', 'img/uploads/**']
   workflow_dispatch:
+  schedule:
+    - cron: '7 0 * * *'   # chaque nuit : met en ligne les actualités datées du jour
 permissions:
   contents: write
   pages: write
@@ -20,7 +22,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pillow
+      - run: pip install pillow pyyaml
+      - run: python3 tools/cms.py
       - run: python3 tools/pages.py
       - name: Enregistrer les pages générées
         run: |
@@ -29,7 +32,7 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "Rien à mettre à jour"; exit 0; fi
           git commit -m "Pages par adresse mises à jour"
-          git pull --rebase
+          git pull --rebase || { git rebase --abort; echo "Conflit avec une modification simultanée : la prochaine mise à jour reprendra."; exit 1; }
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
         env:

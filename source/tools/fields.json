@@ -17,12 +17,12 @@
   ],
   [
    "ban_bouton_1",
-   "Bannière : bouton jaune",
+   "Bannière : premier bouton (jaune)",
    "string"
   ],
   [
    "ban_bouton_2",
-   "Bannière : bouton contour",
+   "Bannière : second bouton",
    "string"
   ],
   [

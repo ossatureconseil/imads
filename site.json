@@ -1,5 +1,7 @@
 {
   "base": "/imads/",
   "url": "https://ossatureconseil.github.io/imads/",
-  "indexer": false
+  "indexer": false,
+  "repo": "ossatureconseil/imads",
+  "auth": "https://cms-auth.ossature-conseil.workers.dev"
 }

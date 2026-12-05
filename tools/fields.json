@@ -1,0 +1,278 @@
+{
+ "accueil": [
+  [
+   "ban_surtitre",
+   "Bannière : petite ligne au-dessus du titre",
+   "string"
+  ],
+  [
+   "ban_titre",
+   "Bannière : grand titre",
+   "string"
+  ],
+  [
+   "ban_texte",
+   "Bannière : texte",
+   "text"
+  ],
+  [
+   "ban_bouton_1",
+   "Bannière : premier bouton (jaune)",
+   "string"
+  ],
+  [
+   "ban_bouton_2",
+   "Bannière : second bouton",
+   "string"
+  ],
+  [
+   "formations_titre",
+   "Formations : titre",
+   "string"
+  ],
+  [
+   "formations_texte",
+   "Formations : texte",
+   "text"
+  ],
+  [
+   "certificat_titre",
+   "Certificat : titre",
+   "string"
+  ],
+  [
+   "certificat_texte",
+   "Certificat : texte",
+   "text"
+  ],
+  [
+   "certificat_bouton",
+   "Certificat : bouton",
+   "string"
+  ],
+  [
+   "engagements_titre",
+   "Engagements : titre",
+   "string"
+  ],
+  [
+   "engagements_texte",
+   "Engagements : texte",
+   "text"
+  ],
+  [
+   "engagement_1_titre",
+   "Engagement 1 : titre",
+   "string"
+  ],
+  [
+   "engagement_1_texte",
+   "Engagement 1 : texte",
+   "text"
+  ],
+  [
+   "engagement_2_titre",
+   "Engagement 2 : titre",
+   "string"
+  ],
+  [
+   "engagement_2_texte",
+   "Engagement 2 : texte",
+   "text"
+  ],
+  [
+   "engagement_3_titre",
+   "Engagement 3 : titre",
+   "string"
+  ],
+  [
+   "engagement_3_texte",
+   "Engagement 3 : texte",
+   "text"
+  ],
+  [
+   "table_titre",
+   "Table du conseil : titre",
+   "string"
+  ],
+  [
+   "table_texte",
+   "Table du conseil : texte",
+   "text"
+  ],
+  [
+   "publics_titre",
+   "Publics : titre",
+   "string"
+  ],
+  [
+   "public_1",
+   "Publics : administrateurs",
+   "text"
+  ],
+  [
+   "public_2",
+   "Publics : dirigeants",
+   "text"
+  ],
+  [
+   "public_3",
+   "Publics : organisations",
+   "text"
+  ],
+  [
+   "diagnostic_titre",
+   "Diagnostic : titre",
+   "string"
+  ],
+  [
+   "diagnostic_texte",
+   "Diagnostic : texte",
+   "text"
+  ],
+  [
+   "prix_titre",
+   "Prix : titre",
+   "string"
+  ],
+  [
+   "prix_texte",
+   "Prix : texte principal",
+   "text"
+  ],
+  [
+   "prix_texte_2",
+   "Prix : second paragraphe",
+   "text"
+  ],
+  [
+   "notes_titre",
+   "Notes : titre",
+   "string"
+  ],
+  [
+   "notes_texte",
+   "Notes : texte",
+   "text"
+  ]
+ ],
+ "commun": [
+  [
+   "duo_1_titre",
+   "Encadré « administrateur » : titre",
+   "string"
+  ],
+  [
+   "duo_1_texte",
+   "Encadré « administrateur » : texte",
+   "text"
+  ],
+  [
+   "duo_2_titre",
+   "Encadré « sur mesure » : titre",
+   "string"
+  ],
+  [
+   "duo_2_texte",
+   "Encadré « sur mesure » : texte",
+   "text"
+  ],
+  [
+   "appel_titre",
+   "Bandeau d'appel final : titre",
+   "string"
+  ]
+ ],
+ "a-propos": [
+  [
+   "stat_1_valeur",
+   "Chiffre 1 : valeur",
+   "string"
+  ],
+  [
+   "stat_1_libelle",
+   "Chiffre 1 : libellé",
+   "string"
+  ],
+  [
+   "stat_2_valeur",
+   "Chiffre 2 : valeur",
+   "string"
+  ],
+  [
+   "stat_2_libelle",
+   "Chiffre 2 : libellé",
+   "string"
+  ],
+  [
+   "stat_3_valeur",
+   "Chiffre 3 : valeur",
+   "string"
+  ],
+  [
+   "stat_3_libelle",
+   "Chiffre 3 : libellé",
+   "string"
+  ],
+  [
+   "stat_4_valeur",
+   "Chiffre 4 : valeur",
+   "string"
+  ],
+  [
+   "stat_4_libelle",
+   "Chiffre 4 : libellé",
+   "string"
+  ],
+  [
+   "mission_titre",
+   "Mission : titre",
+   "string"
+  ],
+  [
+   "mission_texte",
+   "Mission : texte en gras",
+   "text"
+  ],
+  [
+   "mission_texte_2",
+   "Mission : paragraphe 2",
+   "text"
+  ],
+  [
+   "mission_texte_3",
+   "Mission : paragraphe 3",
+   "text"
+  ],
+  [
+   "photo_legende",
+   "Légende de la photo",
+   "string"
+  ],
+  [
+   "actions_titre",
+   "« Ce que nous faisons » : titre",
+   "string"
+  ],
+  [
+   "valeurs_titre",
+   "Valeurs : titre",
+   "string"
+  ],
+  [
+   "valeurs_texte",
+   "Valeurs : texte",
+   "string"
+  ],
+  [
+   "actions",
+   "Ce que nous faisons (liste)",
+   "list"
+  ],
+  [
+   "valeurs",
+   "Valeurs (liste)",
+   "list"
+  ]
+ ]
+}

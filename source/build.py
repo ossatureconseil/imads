@@ -18,7 +18,7 @@ const NORM=C=>JSON.stringify(Object.keys(C).sort().map(k=>[k,k==='pages'?Object.
 const fetchC=()=>{const C={pages:{}};return Promise.all(CN.map(n=>fetch('content/'+n+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(v=>{if(n.startsWith('pages/'))C.pages[n.slice(6)]=v;else C[n]=v}))).then(()=>C)};
 /* le contenu intégré s'affiche tout de suite ; s'il a changé depuis (espace de gestion), la page se met à jour une fois */
 function loadC(){if(!/^https?:/.test(location.protocol)||/[?&]statique\\b/.test(location.search))return Promise.resolve(C0);let cur=C0;try{const s=JSON.parse(sessionStorage.getItem('imads-contenu')||'null');if(s&&s.base===H0)cur=s.C}catch(e){}
-const chk=()=>fetchC().then(F=>{if(NORM(F)!==NORM(cur)){try{sessionStorage.setItem('imads-contenu',JSON.stringify({base:H0,C:F}))}catch(e){return}location.reload()}}).catch(()=>{});
+const chk=()=>fetchC().then(F=>{if(NORM(F)!==NORM(cur)){let n=0;try{n=+sessionStorage.getItem('imads-rl')||0;if(n>=2)return;sessionStorage.setItem('imads-rl',String(n+1));sessionStorage.setItem('imads-contenu',JSON.stringify({base:H0,C:F}))}catch(e){return}location.reload()}}).catch(()=>{});
 setTimeout(chk,300);return Promise.resolve(cur)}
 loadC().then(C=>{
 """ % (c0,json.dumps(names),h0)

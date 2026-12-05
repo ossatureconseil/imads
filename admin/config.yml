@@ -58,6 +58,7 @@ collections:
       - name: formation
         label: Formation
         widget: relation
+        hint: Une formation tout juste ajoutée au catalogue apparaît dans cette liste environ deux minutes plus tard.
         required: true
         collection: catalogue
         file: formations
@@ -140,9 +141,9 @@ collections:
       - name: lien
         label: 'Ou lien : page du site'
         widget: select
-        hint: Choisissez la page vers laquelle le bouton emmène.
+        hint: Le titre de l'événement mènera vers cette page.
         required: false
-        options: &id019
+        options: &id024
         - label: Accueil
           value: '#accueil'
         - label: Formations
@@ -190,7 +191,7 @@ collections:
         label: Pictogramme
         widget: select
         required: false
-        options: &id016
+        options: &id021
         - &id003
           label: Médaille
           value: award
@@ -230,6 +231,21 @@ collections:
         - &id015
           label: Récompense
           value: medal
+        - &id016
+          label: Bouclier d’alerte
+          value: shield-alert
+        - &id017
+          label: Graphique
+          value: chart-column
+        - &id018
+          label: Bâtiment
+          value: building-2
+        - &id019
+          label: Personne validée
+          value: user-check
+        - &id020
+          label: Coche
+          value: circle-check
 - name: actualites
   label: Actualités et Notes
   icon: newspaper
@@ -251,6 +267,9 @@ collections:
         label: Titre
         widget: string
         required: true
+        pattern:
+        - ^[\s\S]{0,140}$
+        - 140 caractères au maximum
       - name: categorie
         label: Catégorie
         widget: select
@@ -275,7 +294,7 @@ collections:
         date_format: DD/MM/YYYY
         format: YYYY-MM-DD
       - name: chapeau
-        label: Chapeau (résumé)
+        label: Résumé affiché sous le titre
         widget: text
         required: true
       - name: photo
@@ -283,7 +302,7 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - &id017
+      - &id022
         name: position
         label: Partie de la photo à garder visible
         widget: select
@@ -303,7 +322,7 @@ collections:
           value: gauche
         - label: La droite
           value: droite
-      - &id018
+      - &id023
         name: cadrage
         label: Réglage précédent
         widget: hidden
@@ -361,6 +380,11 @@ collections:
         - *id013
         - *id014
         - *id015
+        - *id016
+        - *id017
+        - *id018
+        - *id019
+        - *id020
         - label: Journal
           value: newspaper
         - label: Diplôme
@@ -376,10 +400,12 @@ collections:
           value: ''
         - label: Annonce du Certificat
           value: cert
+        - label: Annonce de distinction
+          value: award
       - name: id
         label: Adresse de la page
         widget: string
-        hint: Créée automatiquement à partir du titre, rien à saisir.
+        hint: Créée automatiquement à partir du titre, environ deux minutes après l'enregistrement. Rien à saisir.
         required: false
         readonly: true
       hint: Une actualité datée dans le futur ne s'affiche qu'à partir de cette date.
@@ -403,6 +429,9 @@ collections:
         label: Nom de la formation
         widget: string
         required: true
+        pattern:
+        - ^[\s\S]{0,110}$
+        - 110 caractères au maximum
       - name: resume
         label: Résumé (une phrase)
         widget: text
@@ -416,15 +445,15 @@ collections:
         label: Pictogramme
         widget: select
         required: false
-        options: *id016
+        options: *id021
         default: award
       - name: photo
         label: Photo
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
       - name: publics
         label: Publics
         widget: select
@@ -468,7 +497,7 @@ collections:
           label: Pictogramme
           widget: select
           required: false
-          options: *id016
+          options: *id021
         - name: libelle
           label: Intitulé
           widget: string
@@ -492,7 +521,7 @@ collections:
       - name: id
         label: Adresse de la page
         widget: string
-        hint: Créée automatiquement à partir du titre, rien à saisir.
+        hint: Créée automatiquement à partir du titre, environ deux minutes après l'enregistrement. Rien à saisir.
         required: false
         readonly: true
 - name: d1
@@ -518,11 +547,11 @@ collections:
       widget: text
       required: false
     - name: ban_bouton_1
-      label: 'Bannière : bouton jaune'
+      label: 'Bannière : premier bouton (jaune)'
       widget: string
       required: false
     - name: ban_bouton_2
-      label: 'Bannière : bouton contour'
+      label: 'Bannière : second bouton'
       widget: string
       required: false
     - name: bannieres
@@ -537,8 +566,8 @@ collections:
         widget: image
         required: true
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
     - name: formations_titre
       label: 'Formations : titre'
       widget: string
@@ -750,6 +779,8 @@ collections:
     - name: formations
       label: Page « Formations »
       widget: object
+      required: false
+      summary: '{{fields.titre}}'
       collapsed: true
       fields:
       - name: titre
@@ -765,12 +796,14 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
       hint: Le bandeau vert en haut de chaque page.
     - name: agenda
       label: Page « Agenda »
       widget: object
+      required: false
+      summary: '{{fields.titre}}'
       collapsed: true
       fields:
       - name: titre
@@ -786,11 +819,13 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
     - name: actualites
       label: Page « Actualités »
       widget: object
+      required: false
+      summary: '{{fields.titre}}'
       collapsed: true
       fields:
       - name: titre
@@ -806,11 +841,13 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
     - name: a-propos
       label: Page « L'institut »
       widget: object
+      required: false
+      summary: '{{fields.titre}}'
       collapsed: true
       fields:
       - name: titre
@@ -826,11 +863,13 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
     - name: expertises
       label: Page « Domaines d'expertise »
       widget: object
+      required: false
+      summary: '{{fields.titre}}'
       collapsed: true
       fields:
       - name: titre
@@ -846,11 +885,13 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
     - name: diagnostic
       label: Page « Diagnostic »
       widget: object
+      required: false
+      summary: '{{fields.titre}}'
       collapsed: true
       fields:
       - name: titre
@@ -866,11 +907,13 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
     - name: inscription
       label: Page « Inscription »
       widget: object
+      required: false
+      summary: '{{fields.titre}}'
       collapsed: true
       fields:
       - name: titre
@@ -886,11 +929,13 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
     - name: sur-mesure
       label: Page « Formations sur mesure »
       widget: object
+      required: false
+      summary: '{{fields.titre}}'
       collapsed: true
       fields:
       - name: titre
@@ -906,11 +951,13 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
     - name: contact
       label: Page « Contact »
       widget: object
+      required: false
+      summary: '{{fields.titre}}'
       collapsed: true
       fields:
       - name: titre
@@ -926,11 +973,13 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
     - name: trouver-un-administrateur
       label: Page « Trouver un administrateur »
       widget: object
+      required: false
+      summary: '{{fields.titre}}'
       collapsed: true
       fields:
       - name: titre
@@ -946,11 +995,13 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
     - name: mediatheque
       label: Page « Médiathèque »
       widget: object
+      required: false
+      summary: '{{fields.titre}}'
       collapsed: true
       fields:
       - name: titre
@@ -966,11 +1017,13 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
     - name: mentions-legales
       label: Page « Mentions légales »
       widget: object
+      required: false
+      summary: '{{fields.titre}}'
       collapsed: true
       fields:
       - name: titre
@@ -986,11 +1039,13 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
     - name: confidentialite
       label: Page « Confidentialité »
       widget: object
+      required: false
+      summary: '{{fields.titre}}'
       collapsed: true
       fields:
       - name: titre
@@ -1006,8 +1061,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
 - name: pages-libres
   label: Nouvelles pages
   icon: note_add
@@ -1028,6 +1083,9 @@ collections:
         label: Titre de la page
         widget: string
         required: true
+        pattern:
+        - ^[\s\S]{0,90}$
+        - 90 caractères au maximum
       - name: sous_titre
         label: Texte sous le titre
         widget: text
@@ -1037,8 +1095,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id017
-      - *id018
+      - *id022
+      - *id023
       - name: menu
         label: Afficher dans le menu principal
         widget: boolean
@@ -1116,9 +1174,9 @@ collections:
           - name: lien
             label: 'Lien du bouton : page du site'
             widget: select
-            hint: Choisissez la page vers laquelle le bouton emmène.
+            hint: Le bouton mènera vers cette page.
             required: false
-            options: *id019
+            options: *id024
           - name: lien_externe
             label: Ou adresse d'un autre site
             widget: string
@@ -1174,9 +1232,9 @@ collections:
             - name: lien
               label: 'Lien (facultatif) : page du site'
               widget: select
-              hint: Choisissez la page vers laquelle le bouton emmène.
+              hint: La carte mènera vers cette page.
               required: false
-              options: *id019
+              options: *id024
             - name: lien_externe
               label: Ou adresse d'un autre site
               widget: string
@@ -1255,9 +1313,9 @@ collections:
           - name: lien
             label: 'Lien du bouton : page du site'
             widget: select
-            hint: Choisissez la page vers laquelle le bouton emmène.
+            hint: Le bouton mènera vers cette page.
             required: false
-            options: *id019
+            options: *id024
           - name: lien_externe
             label: Ou adresse d'un autre site
             widget: string
@@ -1267,7 +1325,7 @@ collections:
       - name: slug
         label: Adresse de la page
         widget: string
-        hint: Créée automatiquement à partir du titre, rien à saisir.
+        hint: Créée automatiquement à partir du titre, environ deux minutes après l'enregistrement. Rien à saisir.
         required: false
         readonly: true
       hint: Créez une page en empilant des blocs. Elle est ajoutée au pied de page, et au menu si vous le demandez.
@@ -1302,7 +1360,7 @@ collections:
         label: Pictogramme
         widget: select
         required: false
-        options: *id016
+        options: *id021
       - name: formation
         label: Formation associée
         widget: relation
@@ -1332,7 +1390,7 @@ collections:
       - name: id
         label: Adresse de la page
         widget: string
-        hint: Créée automatiquement à partir du titre, rien à saisir.
+        hint: Créée automatiquement à partir du titre, environ deux minutes après l'enregistrement. Rien à saisir.
         required: false
         readonly: true
   - name: mediatheque

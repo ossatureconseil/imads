@@ -24,6 +24,7 @@ jobs:
           python-version: '3.12'
       - run: pip install pillow pyyaml
       - run: python3 tools/cms.py
+      - run: python3 tools/emails.py
       - run: python3 tools/pages.py
       - name: Enregistrer les pages générées
         run: |

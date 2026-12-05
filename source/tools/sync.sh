@@ -9,9 +9,9 @@ git -C $P pull --rebase --autostash -q
 rm -rf content && cp -r $P/content content
 cp $P/site.json site.json
 python3 build.py >/dev/null && python3 tools/cms.py >/dev/null
-cp index.html $P/tools/template.html && cp tools/pages.py tools/cms.py tools/fields.json $P/tools/
+cp index.html $P/tools/template.html && cp tools/pages.py tools/cms.py tools/fields.json tools/emails.py $P/tools/
 cp -r fonts js $P/ && cp admin/config.yml admin/index.html admin/theme.css admin/tableau.js $P/admin/
 cp -r img/. $P/img/
 mkdir -p $P/source/tools $P/source/admin
-cp -r src $P/source/ && cp build.py $P/source/ && cp tools/cms.py tools/sync.sh tools/fields.json $P/source/tools/ && cp admin/theme.css admin/tableau.js $P/source/admin/
-cd $P && python3 tools/cms.py >/dev/null && python3 tools/pages.py
+cp -r src $P/source/ && cp build.py $P/source/ && cp tools/cms.py tools/sync.sh tools/fields.json tools/emails.py $P/source/tools/ && cp admin/theme.css admin/tableau.js $P/source/admin/
+cd $P && python3 tools/cms.py >/dev/null && python3 tools/emails.py >/dev/null && python3 tools/pages.py

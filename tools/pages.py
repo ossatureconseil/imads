@@ -195,4 +195,24 @@ open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(s
 open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(
     ('User-agent: *\nAllow: /\nDisallow: ' + BASE + 'admin/\n' if INDEX else 'User-agent: *\nDisallow: /\n')
     + f'Sitemap: {URL}sitemap.xml\n')
+# flux des actualités publiées (alertes e-mail automatiques des abonnés, lecteurs de flux)
+import email.utils
+MOISF = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+def rfc(d):
+    y, m, j = map(int, str(d)[:10].split('-'))
+    return email.utils.format_datetime(datetime.datetime(y, m, j, 8, 0, tzinfo=datetime.timezone.utc))
+ACT = sorted([x for x in (J('actualites', {}) or {}).get('actualites', []) if isinstance(x, dict) and x.get('id') and x.get('titre') and x.get('date') and str(x['date'])[:10] <= today], key=lambda x: str(x['date']), reverse=True)
+X = lambda t: html.escape(str(t or ''), quote=True)
+items = []
+for a in ACT[:20]:
+    link = URL + 'actualite-' + a['id'] + '/'
+    im = og(a.get('photo')) if a.get('photo') else None
+    y, m, j = map(int, str(a['date'])[:10].split('-'))
+    items.append('<item><title>%s</title><link>%s</link><guid isPermaLink="true">%s</guid><pubDate>%s</pubDate><category>%s</category><description>%s</description>%s<imads:date>%s</imads:date></item>' % (
+        X(a['titre']), link, link, rfc(a['date']), X(a.get('categorie')), X(a.get('chapeau')),
+        ('<enclosure url="%s" type="image/jpeg" length="%d"/><media:content url="%s" medium="image" type="image/jpeg"/>' % (URL + im, os.path.getsize(os.path.join(ROOT, im)), URL + im)) if im and os.path.exists(os.path.join(ROOT, im)) else '',
+        f'{j} {MOISF[m - 1]} {y}'))
+open(os.path.join(ROOT, 'flux.xml'), 'w', encoding='utf-8').write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:imads="%s">\n<channel><title>Actualités de l’IMADS</title><link>%s</link><description>Formations, sessions, événements et Notes de l’IMADS.</description><language>fr</language><atom:link href="%sflux.xml" rel="self" type="application/rss+xml"/>\n%s\n</channel></rss>\n' % (URL, URL + 'actualites/', URL, '\n'.join(items)))
+
 print(len(written), 'pages,', 'indexation ' + ('ouverte' if INDEX else 'fermée'))

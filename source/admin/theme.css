@@ -291,3 +291,4 @@ html.tb-on [role=toolbar] .select-button[aria-checked=true] .icon{color:#dfe9e1!
 .content-editor section.field [role=toolbar]{background:var(--i-panel)!important}
 .content-editor .toolbar.bottom.add{background:#fff!important;border-top:1px solid var(--i-line);box-shadow:0 -8px 14px -12px rgb(16 32 22 / 30%);z-index:2}
 .content-editor .toolbar.top{background:#fff!important;border-bottom:1px solid var(--i-line);z-index:2}
+#tb h1:focus{outline:none}

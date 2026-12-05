@@ -15,6 +15,12 @@ logo:
   src: ../img/logo.svg
 site_url: https://ossatureconseil.github.io/imads/
 display_url: https://ossatureconseil.github.io/imads/
+publish_mode:
+  type: editorial_workflow
+  stages:
+  - draft
+  - pending_publish
+  direct_publish: true
 media_folder: img/uploads
 public_folder: img/uploads
 media_libraries:
@@ -1292,4 +1298,20 @@ collections:
     - name: presentation
       label: Présentation dans le pied de page
       widget: text
+      required: false
+    - name: formulaire_adresse
+      label: 'Réception des formulaires : adresse du service'
+      widget: string
+      hint: 'Adresse fournie par le service de formulaires (par exemple https://formspree.io/f/… ou https://api.web3forms.com/submit). Laissez vide : les visiteurs envoient alors leur demande depuis leur
+        propre messagerie, vers l''adresse e-mail ci-dessus.'
+      required: false
+    - name: formulaire_cle
+      label: 'Réception des formulaires : clé publique'
+      widget: string
+      hint: Uniquement si le service la demande (Web3Forms). Ce n'est pas un mot de passe.
+      required: false
+    - name: mesure_audience
+      label: 'Mesure d''audience : adresse GoatCounter'
+      widget: string
+      hint: Par exemple https://imads.goatcounter.com/count. Laissez vide pour ne rien mesurer.
       required: false

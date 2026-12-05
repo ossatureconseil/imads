@@ -1,0 +1,21 @@
+name: Veille du site
+# Vérifie toutes les 6 heures que le site, ses contenus et l'espace de gestion répondent.
+# En cas d'échec, GitHub envoie une alerte par e-mail au propriétaire du dépôt.
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier le site
+        run: |
+          URL=$(python3 -c "import json;print(json.load(open('site.json'))['url'])")
+          for p in "" "formations/" "agenda/" "contact/" "content/reglages.json" "admin/"; do
+            code=$(curl -s -o /tmp/r -w "%{http_code}" -L "$URL$p")
+            echo "$code  $URL$p"
+            [ "$code" = "200" ] || exit 1
+          done
+          curl -sL "$URL" | grep -q "IMADS" || { echo "Contenu inattendu sur la page d'accueil"; exit 1; }

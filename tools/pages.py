@@ -13,6 +13,37 @@ BASE, URL, INDEX = CFG['base'], CFG['url'].rstrip('/') + '/', bool(CFG.get('inde
 TPL = open(os.path.join(ROOT, 'tools', 'template.html'), encoding='utf-8').read()
 
 
+def slug(t):
+    import unicodedata
+    t = unicodedata.normalize('NFD', str(t or '')).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')[:60]
+
+
+def fill_ids():
+    """Donne une adresse aux éléments ajoutés sans adresse (calculée à partir du titre)."""
+    for name, key, fld in [('formations', 'formations', 'id'), ('actualites', 'actualites', 'id'),
+                           ('expertises', 'expertises', 'id'), ('pages-libres', 'pages', 'slug')]:
+        f = os.path.join(ROOT, 'content', name + '.json')
+        if not os.path.exists(f):
+            continue
+        d = json.load(open(f, encoding='utf-8'))
+        items, changed = d.get(key) or [], False
+        seen = {i.get(fld) for i in items if isinstance(i, dict) and i.get(fld)}
+        for i in items:
+            if isinstance(i, dict) and not i.get(fld) and i.get('titre'):
+                b = slug(i['titre']) or 'page'
+                v, n = b, 2
+                while v in seen:
+                    v, n = f'{b}-{n}', n + 1
+                i[fld], changed = v, True
+                seen.add(v)
+        if changed:
+            open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+
+
+fill_ids()
+
+
 def refresh_content(tpl):
     """Intègre dans la page le contenu actuel de content/ (affichage immédiat, sans attendre le réseau)."""
     import hashlib

@@ -110,6 +110,7 @@ collections:
       required: false
       summary: '{{fields.periode}} · {{fields.titre}}'
       label_singular: événement
+      add_to_top: true
       fields:
       - name: periode
         label: Date ou période
@@ -124,29 +125,111 @@ collections:
         label: Texte
         widget: text
         required: false
+      - name: actualite
+        label: Actualité liée
+        widget: relation
+        hint: Le titre de l'événement mènera vers cette actualité.
+        required: false
+        collection: actualites
+        file: liste
+        value_field: actualites.*.id
+        search_fields:
+        - actualites.*.titre
+        display_fields:
+        - actualites.*.titre
       - name: lien
-        label: Lien
+        label: 'Ou lien : page du site'
+        widget: select
+        hint: Choisissez la page vers laquelle le bouton emmène.
+        required: false
+        options: &id019
+        - label: Accueil
+          value: '#accueil'
+        - label: Formations
+          value: '#formations'
+        - label: Agenda
+          value: '#agenda'
+        - label: Actualités
+          value: '#actualites'
+        - label: L'institut
+          value: '#a-propos'
+        - label: Domaines d'expertise
+          value: '#expertises'
+        - label: Diagnostic
+          value: '#diagnostic'
+        - label: Inscription
+          value: '#inscription'
+        - label: Formations sur mesure
+          value: '#sur-mesure'
+        - label: Contact
+          value: '#contact'
+        - label: Trouver un administrateur
+          value: '#trouver-un-administrateur'
+        - label: Médiathèque
+          value: '#mediatheque'
+        - label: 'Formation : Certificat d''Administrateur de société'
+          value: '#formation-certificat-administrateur'
+        - label: 'Formation : Responsabilité civile et pénale des dirigeants'
+          value: '#formation-responsabilite-dirigeants'
+        - label: 'Formation : Gouvernance d''entreprise'
+          value: '#formation-gouvernance-entreprise'
+        - label: 'Formation : Administration et direction des sociétés'
+          value: '#formation-administration-direction'
+        - label: 'Formation : Gestion des risques et conformité'
+          value: '#formation-risques-conformite'
+        - label: 'Formation : Éthique et déontologie'
+          value: '#formation-ethique-deontologie'
+        - label: 'Formation : Management et performance'
+          value: '#formation-management-performance'
+      - name: lien_externe
+        label: Ou adresse d'un autre site
         widget: string
-        hint: 'Ex. #actualite-prix-excellence-ita'
+        hint: Par exemple https://www.exemple.com. Laissez vide si vous avez choisi une page ci-dessus.
         required: false
       - name: icone
         label: Pictogramme
         widget: select
         required: false
-        options: &id003
-        - award
-        - gavel
-        - landmark
-        - users
-        - shield-check
-        - scale
-        - trending-up
-        - calendar-days
-        - handshake
-        - phone
-        - badge-check
-        - map-pin
-        - medal
+        options: &id016
+        - &id003
+          label: Médaille
+          value: award
+        - &id004
+          label: Marteau de justice
+          value: gavel
+        - &id005
+          label: Institution
+          value: landmark
+        - &id006
+          label: Groupe de personnes
+          value: users
+        - &id007
+          label: Bouclier
+          value: shield-check
+        - &id008
+          label: Balance
+          value: scale
+        - &id009
+          label: Courbe en hausse
+          value: trending-up
+        - &id010
+          label: Calendrier
+          value: calendar-days
+        - &id011
+          label: Poignée de main
+          value: handshake
+        - &id012
+          label: Téléphone
+          value: phone
+        - &id013
+          label: Validé
+          value: badge-check
+        - &id014
+          label: Lieu
+          value: map-pin
+        - &id015
+          label: Récompense
+          value: medal
 - name: actualites
   label: Actualités et Notes
   icon: newspaper
@@ -168,14 +251,6 @@ collections:
         label: Titre
         widget: string
         required: true
-      - name: id
-        label: Adresse de la page
-        widget: string
-        hint: Minuscules et tirets, sans accents. Ne la changez plus une fois publiée.
-        required: true
-        pattern:
-        - ^[a-z0-9-]+$
-        - Minuscules, chiffres et tirets uniquement
       - name: categorie
         label: Catégorie
         widget: select
@@ -208,12 +283,30 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - &id004
-        name: cadrage
-        label: Cadrage de la photo
-        widget: string
-        hint: 'Point de la photo à garder visible : « 50% 30% » = centré, plutôt vers le haut. Laissez vide si vous ne savez pas.'
+      - &id017
+        name: position
+        label: Partie de la photo à garder visible
+        widget: select
+        hint: Utile si la photo est mal coupée sur téléphone. Sinon, laissez « Automatique ».
         required: false
+        default: auto
+        options:
+        - label: Automatique (recommandé)
+          value: auto
+        - label: Le haut (visages)
+          value: haut
+        - label: Le centre
+          value: centre
+        - label: Le bas
+          value: bas
+        - label: La gauche
+          value: gauche
+        - label: La droite
+          value: droite
+      - &id018
+        name: cadrage
+        label: Réglage précédent
+        widget: hidden
       - name: citation
         label: Citation mise en avant
         widget: text
@@ -252,8 +345,28 @@ collections:
           choose_url: false
       - name: icone
         label: Pictogramme
-        widget: string
+        widget: select
         required: false
+        options:
+        - *id003
+        - *id004
+        - *id005
+        - *id006
+        - *id007
+        - *id008
+        - *id009
+        - *id010
+        - *id011
+        - *id012
+        - *id013
+        - *id014
+        - *id015
+        - label: Journal
+          value: newspaper
+        - label: Diplôme
+          value: graduation-cap
+        - label: Signature
+          value: signature
       - name: mise_en_forme
         label: Mise en forme
         widget: select
@@ -263,6 +376,12 @@ collections:
           value: ''
         - label: Annonce du Certificat
           value: cert
+      - name: id
+        label: Adresse de la page
+        widget: string
+        hint: Créée automatiquement à partir du titre, rien à saisir.
+        required: false
+        readonly: true
       hint: Une actualité datée dans le futur ne s'affiche qu'à partir de cette date.
 - name: catalogue
   label: Formations
@@ -284,14 +403,6 @@ collections:
         label: Nom de la formation
         widget: string
         required: true
-      - name: id
-        label: Adresse de la page
-        widget: string
-        hint: Mots en minuscules séparés par des tirets, sans accents. Ne la changez plus une fois publiée.
-        required: true
-        pattern:
-        - ^[a-z0-9-]+$
-        - Minuscules, chiffres et tirets uniquement
       - name: resume
         label: Résumé (une phrase)
         widget: text
@@ -305,14 +416,15 @@ collections:
         label: Pictogramme
         widget: select
         required: false
-        options: *id003
+        options: *id016
         default: award
       - name: photo
         label: Photo
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
       - name: publics
         label: Publics
         widget: select
@@ -356,7 +468,7 @@ collections:
           label: Pictogramme
           widget: select
           required: false
-          options: *id003
+          options: *id016
         - name: libelle
           label: Intitulé
           widget: string
@@ -377,6 +489,12 @@ collections:
         - formations.*.titre
         display_fields:
         - formations.*.titre
+      - name: id
+        label: Adresse de la page
+        widget: string
+        hint: Créée automatiquement à partir du titre, rien à saisir.
+        required: false
+        readonly: true
 - name: d1
   divider: true
 - name: pages
@@ -390,27 +508,22 @@ collections:
     - name: ban_surtitre
       label: 'Bannière : petite ligne au-dessus du titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: ban_titre
       label: 'Bannière : grand titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: ban_texte
       label: 'Bannière : texte'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: ban_bouton_1
       label: 'Bannière : bouton jaune'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: ban_bouton_2
       label: 'Bannière : bouton contour'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: bannieres
       label: 'Bannière : photos (3 conseillées)'
@@ -424,136 +537,111 @@ collections:
         widget: image
         required: true
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
     - name: formations_titre
       label: 'Formations : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: formations_texte
       label: 'Formations : texte'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: certificat_titre
       label: 'Certificat : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: certificat_texte
       label: 'Certificat : texte'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: certificat_bouton
       label: 'Certificat : bouton'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: engagements_titre
       label: 'Engagements : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: engagements_texte
       label: 'Engagements : texte'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: engagement_1_titre
       label: 'Engagement 1 : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: engagement_1_texte
       label: 'Engagement 1 : texte'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: engagement_2_titre
       label: 'Engagement 2 : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: engagement_2_texte
       label: 'Engagement 2 : texte'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: engagement_3_titre
       label: 'Engagement 3 : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: engagement_3_texte
       label: 'Engagement 3 : texte'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: table_titre
       label: 'Table du conseil : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: table_texte
       label: 'Table du conseil : texte'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: publics_titre
       label: 'Publics : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: public_1
       label: 'Publics : administrateurs'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: public_2
       label: 'Publics : dirigeants'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: public_3
       label: 'Publics : organisations'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: diagnostic_titre
       label: 'Diagnostic : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: diagnostic_texte
       label: 'Diagnostic : texte'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: prix_titre
       label: 'Prix : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: prix_texte
       label: 'Prix : texte principal'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: prix_texte_2
       label: 'Prix : second paragraphe'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: notes_titre
       label: 'Notes : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: notes_texte
       label: 'Notes : texte'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
   - name: a-propos
     label: L'institut
@@ -562,92 +650,74 @@ collections:
     - name: stat_1_valeur
       label: 'Chiffre 1 : valeur'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: stat_1_libelle
       label: 'Chiffre 1 : libellé'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: stat_2_valeur
       label: 'Chiffre 2 : valeur'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: stat_2_libelle
       label: 'Chiffre 2 : libellé'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: stat_3_valeur
       label: 'Chiffre 3 : valeur'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: stat_3_libelle
       label: 'Chiffre 3 : libellé'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: stat_4_valeur
       label: 'Chiffre 4 : valeur'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: stat_4_libelle
       label: 'Chiffre 4 : libellé'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: mission_titre
       label: 'Mission : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: mission_texte
       label: 'Mission : texte en gras'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: mission_texte_2
       label: 'Mission : paragraphe 2'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: mission_texte_3
       label: 'Mission : paragraphe 3'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: photo_legende
       label: Légende de la photo
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: actions_titre
       label: '« Ce que nous faisons » : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: valeurs_titre
       label: 'Valeurs : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: valeurs_texte
       label: 'Valeurs : texte'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: actions
       label: Ce que nous faisons (liste)
       widget: list
-      hint: Un élément par ligne. Laissez vide pour garder la liste actuelle.
       required: false
     - name: valeurs
       label: Valeurs (liste)
       widget: list
-      hint: Un élément par ligne. Laissez vide pour garder la liste actuelle.
       required: false
   - name: commun
     label: Encadrés communs à plusieurs pages
@@ -656,27 +726,22 @@ collections:
     - name: duo_1_titre
       label: 'Encadré « administrateur » : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: duo_1_texte
       label: 'Encadré « administrateur » : texte'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: duo_2_titre
       label: 'Encadré « sur mesure » : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: duo_2_texte
       label: 'Encadré « sur mesure » : texte'
       widget: text
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
     - name: appel_titre
       label: 'Bandeau d''appel final : titre'
       widget: string
-      hint: Laissez vide pour garder le texte d'origine.
       required: false
   - name: bandeaux
     label: Haut des pages (titre, texte, photo)
@@ -700,7 +765,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
       hint: Le bandeau vert en haut de chaque page.
     - name: agenda
       label: Page « Agenda »
@@ -720,7 +786,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
     - name: actualites
       label: Page « Actualités »
       widget: object
@@ -739,7 +806,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
     - name: a-propos
       label: Page « L'institut »
       widget: object
@@ -758,7 +826,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
     - name: expertises
       label: Page « Domaines d'expertise »
       widget: object
@@ -777,7 +846,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
     - name: diagnostic
       label: Page « Diagnostic »
       widget: object
@@ -796,7 +866,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
     - name: inscription
       label: Page « Inscription »
       widget: object
@@ -815,7 +886,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
     - name: sur-mesure
       label: Page « Formations sur mesure »
       widget: object
@@ -834,7 +906,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
     - name: contact
       label: Page « Contact »
       widget: object
@@ -853,7 +926,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
     - name: trouver-un-administrateur
       label: Page « Trouver un administrateur »
       widget: object
@@ -872,7 +946,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
     - name: mediatheque
       label: Page « Médiathèque »
       widget: object
@@ -891,7 +966,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
     - name: mentions-legales
       label: Page « Mentions légales »
       widget: object
@@ -910,7 +986,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
     - name: confidentialite
       label: Page « Confidentialité »
       widget: object
@@ -929,7 +1006,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
 - name: pages-libres
   label: Nouvelles pages
   icon: note_add
@@ -950,14 +1028,6 @@ collections:
         label: Titre de la page
         widget: string
         required: true
-      - name: slug
-        label: Adresse de la page
-        widget: string
-        hint: Minuscules et tirets, ex. « nos-intervenants ». La page sera à l'adresse …/#p-nos-intervenants.
-        required: true
-        pattern:
-        - ^[a-z0-9-]+$
-        - Minuscules, chiffres et tirets uniquement
       - name: sous_titre
         label: Texte sous le titre
         widget: text
@@ -967,7 +1037,8 @@ collections:
         widget: image
         required: false
         choose_url: false
-      - *id004
+      - *id017
+      - *id018
       - name: menu
         label: Afficher dans le menu principal
         widget: boolean
@@ -995,7 +1066,6 @@ collections:
           - name: texte
             label: Texte
             widget: markdown
-            hint: 'Gras : **mot**. Lien : [texte](adresse). Liste : une ligne par élément, commençant par « - ».'
             required: false
             buttons:
             - bold
@@ -1044,9 +1114,15 @@ collections:
             widget: string
             required: false
           - name: lien
-            label: Lien du bouton
+            label: 'Lien du bouton : page du site'
+            widget: select
+            hint: Choisissez la page vers laquelle le bouton emmène.
+            required: false
+            options: *id019
+          - name: lien_externe
+            label: Ou adresse d'un autre site
             widget: string
-            hint: 'Page du site (ex. #contact) ou adresse complète.'
+            hint: Par exemple https://www.exemple.com. Laissez vide si vous avez choisi une page ci-dessus.
             required: false
         - name: chiffres
           label: Chiffres clés
@@ -1096,8 +1172,15 @@ collections:
               widget: text
               required: false
             - name: lien
-              label: Lien (facultatif)
+              label: 'Lien (facultatif) : page du site'
+              widget: select
+              hint: Choisissez la page vers laquelle le bouton emmène.
+              required: false
+              options: *id019
+            - name: lien_externe
+              label: Ou adresse d'un autre site
               widget: string
+              hint: Par exemple https://www.exemple.com. Laissez vide si vous avez choisi une page ci-dessus.
               required: false
         - name: questions
           label: Questions fréquentes
@@ -1170,10 +1253,23 @@ collections:
             widget: string
             required: false
           - name: lien
-            label: Lien du bouton
+            label: 'Lien du bouton : page du site'
+            widget: select
+            hint: Choisissez la page vers laquelle le bouton emmène.
+            required: false
+            options: *id019
+          - name: lien_externe
+            label: Ou adresse d'un autre site
             widget: string
+            hint: Par exemple https://www.exemple.com. Laissez vide si vous avez choisi une page ci-dessus.
             required: false
         typeKey: type
+      - name: slug
+        label: Adresse de la page
+        widget: string
+        hint: Créée automatiquement à partir du titre, rien à saisir.
+        required: false
+        readonly: true
       hint: Créez une page en empilant des blocs. Elle est ajoutée au pied de page, et au menu si vous le demandez.
 - name: institut
   label: L'institut
@@ -1194,13 +1290,6 @@ collections:
         label: Titre
         widget: string
         required: true
-      - name: id
-        label: Adresse de la page
-        widget: string
-        required: true
-        pattern:
-        - ^[a-z0-9-]+$
-        - Minuscules, chiffres et tirets uniquement
       - name: resume
         label: Résumé
         widget: text
@@ -1213,7 +1302,7 @@ collections:
         label: Pictogramme
         widget: select
         required: false
-        options: *id003
+        options: *id016
       - name: formation
         label: Formation associée
         widget: relation
@@ -1240,6 +1329,12 @@ collections:
         label: Questions du diagnostic
         widget: list
         required: false
+      - name: id
+        label: Adresse de la page
+        widget: string
+        hint: Créée automatiquement à partir du titre, rien à saisir.
+        required: false
+        readonly: true
   - name: mediatheque
     label: Médiathèque (photos)
     file: content/mediatheque.json
@@ -1251,6 +1346,7 @@ collections:
       summary: '{{fields.legende}}'
       thumbnail: photo
       label_singular: photo
+      add_to_top: true
       fields:
       - name: photo
         label: Photo
@@ -1287,8 +1383,9 @@ collections:
         widget: text
         required: false
       - name: lien
-        label: Lien (facultatif)
+        label: Site internet du partenaire (facultatif)
         widget: string
+        hint: Par exemple https://www.exemple.com
         required: false
 - name: d2
   divider: true
@@ -1319,26 +1416,17 @@ collections:
     - name: linkedin
       label: Page LinkedIn
       widget: string
+      hint: Adresse de la page, par exemple https://www.linkedin.com/company/…
       required: false
     - name: presentation
       label: Présentation dans le pied de page
       widget: text
       required: false
     - name: formulaire_adresse
-      label: 'Réception des formulaires : adresse du service'
-      widget: string
-      hint: 'Adresse fournie par le service de formulaires (par exemple https://formspree.io/f/… ou https://api.web3forms.com/submit). Laissez vide : les visiteurs envoient alors leur demande depuis leur
-        propre messagerie, vers l''adresse e-mail ci-dessus.'
-      required: false
+      widget: hidden
     - name: formulaire_cle
-      label: 'Réception des formulaires : clé publique'
-      widget: string
-      hint: Uniquement si le service la demande (Web3Forms). Ce n'est pas un mot de passe.
-      required: false
+      widget: hidden
     - name: mesure_audience
-      label: 'Mesure d''audience : adresse GoatCounter'
-      widget: string
-      hint: Par exemple https://imads.goatcounter.com/count. Laissez vide pour ne rien mesurer.
-      required: false
+      widget: hidden
 editor:
   preview: false

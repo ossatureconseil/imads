@@ -29,8 +29,6 @@ Le site envoie aussi `email`, `_replyto` et `replyto` : le service répond donc 
 
 Le site publie le flux des actualités : `flux.xml` (titre, résumé, catégorie, date en toutes lettres, lien, image JPEG). Un outil de lettre d'information qui sait « envoyer un e-mail à chaque nouvel article d'un flux RSS » envoie alors `alerte-actualite.html` tout seul, le jour de la publication. Une actualité datée dans le futur entre dans le flux le jour J (passage chaque nuit).
 
-## À faire par l'IMADS (comptes à son nom)
+## Envoi sans frais : le serveur de l'IMADS
 
-1. Choisir le service de formulaires (avec accusé de réception automatique) et l'outil de lettre d'information (avec envoi depuis un flux RSS).
-2. Ossature branche ensuite : adresse du service dans `content/reglages.json` (`formulaire_adresse`), modèles collés, flux relié, liste des abonnés.
-3. Envoyer un test de chaque formulaire et vérifier la réception sur Gmail, Outlook et téléphone.
+Les e-mails partent depuis l'hébergement et la messagerie que l'IMADS possède déjà, grâce au dossier `serveur/` (programme d'envoi, testé de bout en bout). Installation pas à pas : `serveur/INSTALLATION.md`. Aucun service ni abonnement supplémentaire.

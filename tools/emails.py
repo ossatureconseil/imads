@@ -9,6 +9,7 @@ RG=json.load(open(CT+'reglages.json'))
 TEL=RG.get('telephone','');TEL2=RG.get('telephone_2','');MAIL=RG.get('email','')
 OUT=R+'emails/'
 os.makedirs(OUT,exist_ok=True)
+SRV=R+'serveur/modeles/'
 V='#1c7118';V2='#155a12';ENC='#0e2a17';GR='#4a5a4e';PAP='#f5f6f2';TR='#d6dcd3'
 F="Arial,Helvetica,sans-serif"
 def e(s):return html.escape(s,quote=False)
@@ -131,4 +132,9 @@ body=logo('Message envoyé par le site<br>de l’IMADS')+f'''<tr><td class="p" s
 <tr><td class="p" style="padding:0 32px 26px 32px">{p('Répondre à ce message écrit directement à la personne. Pensez à traiter la demande dans le suivi de l’institut.',12,GR,'0')}</td></tr>'''
 open(OUT+'notification-imads.html','w').write(shell('[Site IMADS] {{formulaire}}','Nouvelle demande reçue depuis le site.',body))
 made.append(('notification-imads.html','[Site IMADS] {{formulaire}}'))
+import shutil
+if os.path.isdir(R+'serveur'):
+    os.makedirs(SRV,exist_ok=True)
+    for f in os.listdir(OUT):
+        if f.endswith('.html'): shutil.copy(OUT+f,SRV+f)
 print(len(made),'modèles')

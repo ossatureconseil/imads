@@ -58,7 +58,7 @@ Les contenus sont lus au chargement (`content/*.json`). Une copie de secours est
 
 - **Sans service configuré :** le formulaire ouvre la messagerie du visiteur, avec la demande pré-remplie et adressée à l'e-mail des Coordonnées.
 - **Avec un service** (Formspree, Web3Forms ou équivalent) : renseigner son adresse dans `content/reglages.json`, champ `formulaire_adresse` (et `formulaire_cle` si le service le demande), directement sur GitHub. Les demandes arrivent alors directement par e-mail.
-- **E-mails :** les modèles (accusés de réception, notification à l'IMADS, confirmation d'abonnement, alerte à chaque nouvelle actualité) sont dans `emails/`, avec leur mode d'emploi `emails/LISEZMOI.md`. Le flux `flux.xml` permet l'envoi automatique des alertes aux abonnés.
+- **E-mails :** les modèles (accusés de réception, notification à l'IMADS, confirmation d'abonnement, alerte à chaque nouvelle actualité) sont dans `emails/`, avec leur mode d'emploi `emails/LISEZMOI.md`. Le flux `flux.xml` permet l'envoi automatique des alertes aux abonnés. L'envoi se fait sans frais depuis l'hébergement de l'IMADS : programme dans `serveur/`, installation dans `serveur/INSTALLATION.md`.
 - **Anti-spam :** un champ piège invisible. Les envois qui le remplissent sont ignorés.
 - **Erreur :** si l'envoi échoue, un message propose le téléphone et l'e-mail de l'institut.
 

@@ -1,2 +1,4 @@
 source/index.html
 __pycache__/
+serveur/donnees/*
+!serveur/donnees/.htaccess

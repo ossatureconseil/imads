@@ -12,6 +12,7 @@ python3 build.py >/dev/null && python3 tools/cms.py >/dev/null
 cp index.html $P/tools/template.html && cp tools/pages.py tools/cms.py tools/fields.json tools/emails.py $P/tools/
 cp -r fonts js $P/ && cp admin/config.yml admin/index.html admin/theme.css admin/tableau.js $P/admin/
 cp -r img/. $P/img/
+rm -rf $P/serveur && mkdir -p $P/serveur && cp -r serveur/. $P/serveur/ && find $P/serveur/donnees -type f ! -name .htaccess -delete
 mkdir -p $P/source/tools $P/source/admin
 cp -r src $P/source/ && cp build.py $P/source/ && cp tools/cms.py tools/sync.sh tools/fields.json tools/emails.py $P/source/tools/ && cp admin/theme.css admin/tableau.js $P/source/admin/
 cd $P && python3 tools/cms.py >/dev/null && python3 tools/emails.py >/dev/null && python3 tools/pages.py

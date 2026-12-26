@@ -171,11 +171,26 @@ def head(k, t, d, img, robots=None):
     return s
 
 
+def renvoi(k, t, d, img, robots=None):
+    """Page légère : garde le titre et l'image de partage, puis ouvre la même page du site unique (index.html à la racine)."""
+    s = head(k, t, d, img, robots)
+    meta = s[s.index('<meta charset='):s.index('<link rel="icon"')]
+    cible = BASE + ('' if k == 'accueil' else '#' + k)
+    return ('<!DOCTYPE html>\n<html lang="fr">\n<head>\n' + meta
+            + f'<script>location.replace("{cible}")</script>\n'
+            + f'<noscript><meta http-equiv="refresh" content="0;url={cible}"></noscript>\n</head>\n'
+            + f'<body><p><a href="{cible}">{html.escape(t)}</a></p></body>\n</html>\n')
+
+
 written = []
+# La racine (index.html) est le site unique : elle n'est pas générée ici.
 for k, t, d, img in pages:
+    if k == 'accueil':
+        written.append(k)
+        continue
     out = os.path.join(ROOT, path_of(k), 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, 'w', encoding='utf-8').write(head(k, t, d or HOME_D, img))
+    open(out, 'w', encoding='utf-8').write(renvoi(k, t, d or HOME_D, img))
     written.append(k)
 # retire les pages d'éléments supprimés ou pas encore publiés (seules les pages générées ici sont concernées)
 import shutil
@@ -185,7 +200,7 @@ for d in os.listdir(ROOT):
     if d not in keep and os.path.isfile(f) and '<meta name="base"' in open(f, encoding='utf-8').read(4000):
         shutil.rmtree(os.path.join(ROOT, d))
 open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(
-    head('accueil', 'Page introuvable | IMADS', HOME_D, None, robots='noindex'))
+    renvoi('accueil', 'Page introuvable | IMADS', HOME_D, None, robots='noindex'))
 
 today = datetime.date.today().isoformat()
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

@@ -1624,6 +1624,68 @@ body:not(.app):not(.papier):not([data-k=accueil]) .ft .bot a{white-space:nowrap}
 .ev3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
 @media(max-width:900px){.evp .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.evn li a{grid-template-columns:minmax(0,1fr)}.ev3{grid-template-columns:1fr 1fr}.ev3>:first-child{grid-column:1/-1}.evf .btn{width:100%;justify-content:center}}
+
+/* fiche programme : le calendrier */
+.fic h1,.fic h2,.jou-s h2,.jou-e h2{font-family:var(--sans);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.fic h2{font-size:clamp(27px,2.8vw,40px);color:var(--encre)}
+.fic-c{display:grid;grid-template-columns:1fr 1fr;background:var(--encre);color:#fff;min-height:500px}
+.fic-t{padding:44px clamp(24px,4vw,64px) 60px max(var(--px),calc((100vw - var(--w))/2 + var(--px)));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.fic-t .crumb{margin-bottom:26px}.fic h1{font-size:clamp(36px,4.2vw,62px);margin:18px 0;max-width:none;outline-offset:6px}
+.fic-t .sub{font-size:clamp(18px,1.4vw,20px);line-height:1.5;color:#dde6df;max-width:33em}
+.fic-t .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.fic-t .btn{white-space:normal;text-align:center}
+.fic-p{position:relative;min-height:260px}.fic-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fic-d{background:var(--papier);padding:clamp(40px,4vw,60px) 0}
+.fic-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 28px;margin-bottom:32px}.fic-h p{color:var(--gris)}
+.fic-d ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.fic-d li{border-top:3px solid var(--vert);padding:26px 22px 0 0;position:relative}
+.fic-d li p{font-size:17px;line-height:1.45}
+.fic-d .dat b{display:block;font-size:clamp(28px,2.9vw,42px);line-height:1;letter-spacing:-.03em;color:var(--encre);margin-bottom:14px}
+.fic-d .dat b span{display:block;font-size:16px;line-height:1.4;letter-spacing:0;color:var(--vert);margin-top:4px}
+.fic-d .dat li:before{content:'';position:absolute;top:-11px;left:0;width:19px;height:19px;border-radius:50%;background:var(--papier);border:3px solid var(--vert)}
+.fic-d .dat li:first-child:before{background:var(--or)}.fic-d .dat li:last-child{border-color:var(--or)}.fic-d .dat li:last-child:before{background:var(--encre);border-color:var(--encre)}
+.fic-d .thm{gap:28px 24px}.fic-d .thm li{padding:18px 0 0}.fic-d .thm p{font-weight:600;font-size:19px;color:var(--encre)}
+.fic-g{padding:clamp(48px,6vw,92px) 0}
+.fic-g>.wrap{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:clamp(36px,6vw,88px);align-items:start}
+.fic-k>div+div{margin-top:clamp(48px,5.4vw,76px)}.fic-k>div{scroll-margin-top:100px}.fic-k h2{margin-bottom:20px}.fic-k p+p{margin-top:16px}
+.fic-l{font-size:21px;line-height:1.5;color:var(--encre)}.fic-k .pull{margin:30px 0 0}.fic-k .fic-e{margin-top:20px}
+.fic-q{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.fic-q li{background:var(--papier);border-radius:var(--rad);padding:20px 22px;font-weight:600;line-height:1.4}
+.fic-z{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:36px;align-items:center}.fic-z .diploma{margin:0}
+.fic-n{list-style:none;padding:0;margin:0 0 24px;counter-reset:e;display:grid;gap:12px}.fic-n li{counter-increment:e;display:flex;gap:16px;align-items:baseline}.fic-n li:before{content:counter(e);font-weight:700;font-size:22px;color:var(--vert);min-width:16px}
+.fic-k #financement .btn{margin-top:0!important;white-space:normal}.fic-f{margin-top:22px}
+.fic-a{position:sticky;top:96px;background:#fff;border:1px solid var(--trait);border-radius:14px;padding:28px;box-shadow:0 14px 40px rgba(14,42,23,.1)}
+.fic-w{font-size:26px;font-weight:700;line-height:1.15;letter-spacing:-.02em;color:var(--encre)}
+.fic-i{display:flex;gap:4px;margin-top:16px}.fic-i i{flex:1;height:8px;border-radius:3px;background:#cfd8cf}.fic-i .l{background:var(--vert)}
+.fic-a dl{margin:14px 0 20px}.fic-a dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--trait);font-size:16px}.fic-a dt{color:var(--gris)}.fic-a dd{font-weight:600;text-align:right;margin:0}
+.fic-a .btn{width:100%;margin-top:10px;white-space:normal;text-align:center}.fic-a .lnk{margin-top:12px;min-height:44px}
+/* article : la une */
+.jou-c{background:var(--encre);color:#fff;padding:26px 0 230px}
+.jou-m{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 24px;border-bottom:1px solid #4a6a53;padding-bottom:12px;margin-bottom:36px;font-size:16px}.jou-m .crumb{margin:0}
+.jou h1{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;font-size:clamp(38px,6vw,86px);line-height:1.02;text-align:center;text-wrap:balance;max-width:14.5em;margin:0 auto;outline-offset:8px}.jou h1.lg{font-size:clamp(33px,4.7vw,68px);max-width:17em}
+.jou-w{padding-bottom:clamp(56px,6vw,88px)}
+.jou-u{position:relative;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);margin-top:-184px;background:#fff;box-shadow:0 20px 50px rgba(14,42,23,.14)}
+.jou-p{position:relative;min-height:470px}.jou-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.jou-p button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.jou-e{padding:32px}.jou-l{font:400 23px/1.4 var(--serif);color:var(--encre)}.jou-e h2{font-size:18px;letter-spacing:0;margin:24px 0 6px;color:var(--vert)}
+.jou-e ul{list-style:none;padding:0;margin:0}.jou-e li{border-top:1px solid var(--trait);padding:11px 0;font-weight:600;font-size:16px;line-height:1.4}
+.jou-t{margin-top:clamp(44px,5vw,66px);font-size:18px;line-height:1.7}.jou-b{columns:2;column-gap:60px}.jou-b p{margin-bottom:18px}
+.jou-b p:first-child:first-letter{font:500 78px/.8 var(--serif);float:left;padding:6px 10px 0 0;color:var(--vert)}
+.jou-t.af{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(32px,6vw,90px);align-items:start}.jou-t.af .jou-b{columns:1;font-size:19px}
+.jou figure{margin:0}.jou figcaption{font-size:15px;line-height:1.45;color:var(--gris);margin-top:9px}.jou-t figure img{width:100%;height:auto;border:1px solid var(--trait)}
+.jou-q{font:italic 400 clamp(29px,4vw,52px)/1.18 var(--serif);color:var(--vert);text-align:center;text-wrap:balance;max-width:19em;margin:clamp(40px,5vw,64px) auto 0}
+.jou-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(44px,5vw,64px)}.jou-g button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.jou-g img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.jou-s{background:var(--papier);padding:clamp(48px,5vw,72px) 0}
+.jou-f{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px 40px;background:var(--encre);color:#fff;padding:30px 34px;margin-bottom:52px}.jou-f h2{font-size:26px;margin:2px 0 4px;color:#fff}.jou-f p{color:var(--gris-d)}.jou-f :focus-visible{outline-color:var(--or)}
+.jou-h{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 24px;margin-bottom:26px}.jou-h h2{font-size:clamp(27px,2.8vw,40px);color:var(--encre)}
+.jou-a{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.jou-a a{text-decoration:none;color:inherit;display:block}.jou-a span{display:block;aspect-ratio:16/10;overflow:hidden;margin-bottom:14px}.jou-a img{width:100%;height:100%;object-fit:cover}.jou-a small{font-size:15px;color:var(--gris)}.jou-a h3{font:500 24px/1.2 var(--serif);color:var(--encre);margin-top:2px}.jou-a a:hover h3{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1080px){.fic-z{grid-template-columns:minmax(0,1fr)}.fic-z .diploma{max-width:360px}.fic-g>.wrap{grid-template-columns:minmax(0,1fr) 310px;gap:36px}}
+@media(max-width:900px){
+.fic-c,.fic-g>.wrap,.jou-u,.jou-t.af{grid-template-columns:minmax(0,1fr)}
+.fic-c{min-height:0}.fic-p{order:-1}.fic-t{padding:28px var(--px) 40px}
+.fic-d .dat{grid-template-columns:minmax(0,1fr)}.fic-d .dat li{border-top:0;border-left:3px solid var(--vert);padding:0 0 26px 26px}.fic-d .dat li:before{left:-11px;top:4px}.fic-d .dat li:last-child{padding-bottom:0}
+.fic-d .thm{grid-template-columns:1fr 1fr}
+.fic-a{position:static;order:-1}
+.jou-c{padding-bottom:110px}.jou-u{margin-top:-80px}.jou-p{min-height:0;aspect-ratio:3/2}.jou-e{padding:26px 24px}.jou-b{columns:1}.jou-t figure{max-width:360px}
+.jou-g{grid-template-columns:1fr 1fr}.jou-a{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.fic-q,.fic-d .thm,.jou-g{grid-template-columns:minmax(0,1fr)}.fic h1{font-size:clamp(27px,8.6vw,36px)}.jou h1,.jou h1.lg{font-size:clamp(29px,8.8vw,38px)}.fic-t .ctas,.fic-t .btn,.jou-f .btn,.fic-k #financement .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -2003,7 +2065,7 @@ const EDIT=k=>{return;let on=/[?&]editer\b/.test(location.search);try{localStora
 let m;const col=(c,f)=>`admin/#/collections/${c}${f?'/entries/'+f:''}`;
 b.href=k==='accueil'?col('pages','accueil'):k==='a-propos'?col('pages','a-propos'):(m=k.match(/^formation-/))?col('catalogue','formations'):(m=k.match(/^actualite-/))?col('actualites','liste'):k==='agenda'?col('agenda','sessions'):k==='mediatheque'?col('institut','mediatheque'):/^expertise/.test(k)?col('institut','expertises'):/^p-/.test(k)?col('pages-libres','liste'):k==='contact'?col('reglages','coordonnees'):col('pages','bandeaux');
 b.innerHTML=`${SV.edit||''}Modifier cette page`;b.target='_blank';b.rel='noopener'};
-const resolve=k=>{if(P[k])return P[k];let m;if(m=k.match(/^formation-(.+)$/)){const f=F(m[1]);if(f)return PXF(fPage(f),f)}if(m=k.match(/^actualite-(.+)$/)){const n=NEWS.find(x=>x.id===m[1]);if(n){const p=aPage(n),h0=p.h;p.h=()=>h0().replace(/(data-form="newsletter"[\s\S]*?<\/form>)/,'$1<p class="aide">Désabonnement possible à tout moment. <a href="#confidentialite">Confidentialité</a></p>');return p}}if(m=k.match(/^expertise-(.+)$/)){const e=E(m[1]);if(e)return ePage(e)}if(m=k.match(/^p-(.+)$/)){const q=PL.find(x=>x.slug===m[1]);if(q)return plPage(q)}return null};
+const resolve=k=>{if(P[k])return P[k];let m;if(m=k.match(/^formation-(.+)$/)){const f=F(m[1]);if(f)return FCAL(PXF(fPage(f),f),f)}if(m=k.match(/^actualite-(.+)$/)){const n=NEWS.find(x=>x.id===m[1]);if(n){const p=aPage(n),h0=p.h;p.h=()=>h0().replace(/(data-form="newsletter"[\s\S]*?<\/form>)/,'$1<p class="aide">Désabonnement possible à tout moment. <a href="#confidentialite">Confidentialité</a></p>');return AUNE(p,n)}}if(m=k.match(/^expertise-(.+)$/)){const e=E(m[1]);if(e)return ePage(e)}if(m=k.match(/^p-(.+)$/)){const q=PL.find(x=>x.slug===m[1]);if(q)return plPage(q)}return null};
 /* adresses : vraies URL quand le site est servi en ligne (meta base), sinon ancres # (aperçu local) */
 const PM=(()=>{const m=document.querySelector('meta[name="base"]');return m&&/^https?:/.test(location.protocol)?m.content:null})();
 const isRoute=h=>{const k=String(h||'').split('/')[0];return !!k&&(k==='accueil'||!!resolve(k))};
@@ -2853,6 +2915,37 @@ evs:id=>{const e=evG(id);dial(e.t,`<p>${maj(jsE(e.d))}, ${hhE(e)}. ${sg(e.ins.le
 evf:id=>{const e=evG(id);dial(e?"Modifier l'événement":'Ajouter un événement',`<form class="f evq" data-form="px-evt" data-d="${e?e.id:''}" novalidate>${sel('ty','Type',Object.entries(EVY).map(([k,v])=>[k,v[0]]),1,e?e.y:'')}${fld('t','Titre','text',1)}<div class="ev3">${fld('d','Date','date',1)}${fld('h','Début','time',1)}${fld('hf','Fin','time',1)}</div>${sel('l','Lieu',Object.entries(EVF),1,e?e.l:'')}${sel('pu','Pour qui',[['t','Ouvert à tous'],['m','Réservé aux adhérents']],1,e?(e.m?'m':'t'):'')}<div class="fld"><label for="f-x">Présentation, en une ou deux phrases <span class="rq">(obligatoire)</span></label><textarea id="f-x" name="x" rows="3" maxlength="240" required aria-describedby="f-x-e"></textarea><p class="er" id="f-x-e"></p></div>${fld('u','Lien de connexion, si en ligne','url',0)}<p class="aide">Le lien part seulement aux inscrits, la veille.</p><button class="btn btn-or" type="submit">${e?'Enregistrer':"Publier l'événement"}</button></form>`);const f=dlg.querySelector('form').elements;f.t.maxLength=90;if(e){f.t.value=e.rt||e.t;f.d.value=e.d;f.h.value=e.h;f.hf.value=e.hf;f.x.value=e.rx||e.x;f.u.value=e.u||''}lierV()},
 evx:id=>{const e=evG(id),n=e.ins.length;dial("Annuler l'événement ?",`<p><b>${e.t}</b>, ${jsE(e.d)}.</p><p>Il disparaît de l'agenda.${n?` Un e-mail prévient ${n>1?'les '+n+' inscrits':"l'inscrit"}.`:''}</p><div class="ctas">${bta('evz',"Oui, annuler l'événement",'btn-v',id)}${bta('fermer','Non, le garder','btn-l')}</div>`)},
 evz:id=>{const e=evG(id);e.an=1;S.undo=()=>{e.an=0};dlg.close();redraw(`Événement annulé. ${bta('annuler','Revenir en arrière','px-lb')}`)}});
+
+/* =================== FICHE « LE CALENDRIER » =================== */
+const MORC=h=>{const t=document.createElement('template');t.innerHTML=h;return q=>{const e=t.content.querySelector(q);return e?e.outerHTML:''}};
+const NBL=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix'],MAJ=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const FCAL=(p,f)=>{const h0=p.h;p.h=()=>{const Q=MORC(h0()),st=fstatus(f),next=st.k==='next',s=next?ss(f.id):null,ex=E(EXP_OF[f.id]),star=!!f.star,dat=star&&!!s,n=dat?CAL.length:f.th.length;
+const quoi=/question/i.test(f.thT||'')?'question':/comp/i.test(f.thT||'')?'compétence':'thème',ti=dat?'Cinq rendez-vous, de mars à juin':s?`${MAJ(NBL[n]||String(n))} ${quoi}${n>1?'s':''}, en ${s.du==='1 jour'?'une journée':s.du.replace(/^\d+/,x=>NBL[+x]||x)}`:(f.thT||'Les thèmes abordés');
+const intro=f.intro&&f.intro.length?f.intro:ex?[ex.d]:[],lead=intro.length>1?intro[1]:intro[0],reste=intro.length>1?[intro[0],...intro.slice(2)]:[];
+const cit=f.id==='responsabilite-dirigeants'?'Derrière une signature, il y a une décision. Et derrière une décision, il peut y avoir une responsabilité.':star?"L'expérience vous apprend à agir. La gouvernance vous apprend à décider.":'';
+const faq=star?Q('.faq'):`<div class="faq">${[['Quel est le tarif ?',`Le tarif vous est indiqué avec la réponse de l'institut. Pour en parler, appelez le ${CONTACT.tel} ou laissez votre numéro : l'institut vous rappelle.`],['Mon employeur peut-il financer la formation ?',"Oui : l'institut peut établir une facture au nom de votre organisation."],['Peut-on l\'organiser pour toute une équipe ?','Oui. La formation peut aussi être organisée pour votre conseil ou votre comité de direction. <a href="#sur-mesure">Demander une formation sur mesure</a>']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>`;
+const ins=c=>btn('#inscription',ctaLab(f.id),c,` data-pre="${f.id}"`),rap=c=>`<a class="btn ${c}" href="#rappel" data-go="rappel">Être rappelé</a>`,L=s?lib(s):0;
+return `<section class="fic fic-c dk"><div class="fic-t">${crumbs([['Formations','formations'],[f.t]])}<span class="chip${star?' or':''}">${star?'Formation certifiante':'Formation thématique'}</span><h1>${f.t}</h1><p class="sub">${f.s}</p><div class="ctas">${ins('btn-or')}${rap('btn-l')}</div></div><div class="fic-p">${img(f.img,'','(max-width:900px) 100vw, 50vw',`fetchpriority="high" style="object-position:${star?'66% 35%':f.pos}"`)}</div></section>
+<section class="fic fic-d" id="programme"><div class="wrap"><div class="fic-h"><h2>${ti}</h2>${s?`<p>${dat?'Vendredi et samedi':s.p}, à ${s.l}</p>`:'<p>Prochaines dates sur demande</p>'}</div><ol class="${dat?'dat':'thm'}" style="--n:${n>5?3:n}">${dat?CAL.map(c=>{const m=c[0].match(/^(.*) (\S+)$/);return `<li><b>${m[1]} <span>${m[2]} 2027</span></b><p>${c[1]}</p></li>`}).join(''):f.th.map(t=>`<li><p>${t}</p></li>`).join('')}</ol></div></section>
+<section class="fic fic-g"><div class="wrap"><div class="fic-k">
+${lead?`<div id="pourquoi"><h2>Pourquoi cette formation</h2><p class="fic-l">${lead}</p>${reste.map(x=>`<p>${x}</p>`).join('')}${cit?`<p class="pull">« ${cit} »</p>`:''}${ex?`<p class="fic-e"><a class="lnk" href="#expertise-${ex.id}">Le domaine d'expertise : ${ex.t} ${SV.ar}</a></p>`:''}</div>`:''}
+<div id="public"><h2>Pour qui</h2><ul class="fic-q">${f.pub.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+${star?`<div id="certification" class="fic-z"><div><h2>Un certificat à la clé</h2><p>La certification ne remplace pas l'expérience : elle lui donne une reconnaissance structurée. Les organisations attendent désormais de leurs administrateurs bien plus qu'une présence aux réunions.</p><p class="fic-e"><a class="lnk" href="#actualite-administrateurs-certifies">Lire la note : Demain, des administrateurs compétents et certifiés ${SV.ar}</a></p></div>${Q('.diploma')}</div>`:''}
+<div id="financement"><h2>Faire financer par votre employeur</h2><ol class="fic-n"><li>Préparez l'e-mail, déjà rédigé pour vous.</li><li>Envoyez-le à votre responsable ou aux ressources humaines.</li><li>L'institut facture votre organisation.</li></ol>${Q('#financement a[href^="mailto:"]')}</div>
+<div id="questions"><h2>Questions fréquentes</h2>${faq}</div>
+<div id="rappel"><h2>Être rappelé</h2><p>Laissez votre nom et votre numéro : l'institut vous rappelle pour répondre à vos questions sur cette formation.</p><div class="fic-f">${Q('form[data-form="rappel"]')}<p class="aide">Numéro utilisé seulement pour vous rappeler. <a href="#confidentialite">Confidentialité</a></p><div class="done" tabindex="-1" role="status"></div></div></div>
+</div><aside class="fic-a" aria-label="${s?'La prochaine session':'Les prochaines dates'}"><p class="fic-w">${s?s.p:st.k==='run'?'Promotion en cours':'Dates sur demande'}</p>${s?`<div class="fic-i" aria-hidden="true">${Array.from({length:s.pl},(_,i)=>`<i${i<s.pl-L?'':' class="l"'}></i>`).join('')}</div>`:''}<dl>${(s?[['Places libres',`${L} sur ${s.pl}`],['Durée',s.du],['Lieu',s.l],star?['Partenaire','IHEM']:null,["S'inscrire avant le",s.lim]]:[[st.k==='past'?'Dernière session':'Session',st.s?st.s.l:'À venir'],star?['Partenaire','IHEM']:null]).filter(Boolean).map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>${ins('btn-or')}${rap('btn-l on-l')}<a class="lnk" href="#agenda">Voir tout l'agenda</a></aside></div></section>
+${Q('.band.pap')}${callBand()}`};return p};
+/* =================== ARTICLE « LA UNE » =================== */
+const AUNE=(p,n)=>{const h0=p.h;p.h=()=>{const Q=MORC(h0()),f=n.f&&F(n.f),fl=FLYER[n.id],ix=GAL.findIndex(x=>x[0]===n.img),s=f&&fstatus(f),
+q=n.q&&!n.b.join(' ').includes(n.q.replace(/[.»«]/g,'').trim().slice(0,40)),g=(n.gal||[]).filter(x=>x!==n.img),ph=(k,i,z,a='')=>i>=0?`<button type="button" data-lb="${i}" aria-label="Agrandir : ${GAL[i][1]}">${img(k,GAL[i][1],z,a)}</button>`:img(k,'',z,a);
+const vis=NEWS.filter(x=>x!==n&&(!x.exp||TODAY<x.exp)),k=vis.findIndex(x=>x.pub<n.pub),deb=Math.max(0,Math.min(k<0?vis.length:k-1,vis.length-3)),au=vis.slice(deb,deb+3);
+return `<article class="jou"><header class="jou-c dk"><div class="wrap"><div class="jou-m">${crumbs([['Actualités','actualites'],[n.c]])}<time datetime="${n.pub}">${n.d}</time></div><h1${n.t.length>52?' class="lg"':''}>${n.t}</h1></div></header>
+<div class="wrap jou-w"><div class="jou-u"><div class="jou-p">${ph(n.img||'c-seminaire',ix,'(max-width:900px) 100vw, 800px',`fetchpriority="high" style="object-position:${n.pos}"`)}</div><div class="jou-e"><p class="jou-l">${n.p}</p>${n.k.length?`<h2>L'essentiel</h2><ul>${n.k.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></div>
+<div class="jou-t${fl?' af':''}"><div class="jou-b">${n.b.map(x=>`<p>${x}</p>`).join('')}</div>${fl?`<figure><img src="img/${fl[0]}.webp" alt="${fl[1]}"><figcaption>Affiche publiée par l'IMADS.</figcaption></figure>`:''}</div>
+${q?`<p class="jou-q">« ${n.q} »</p>`:''}${g.length?`<div class="jou-g">${g.map(x=>{const i=GAL.findIndex(y=>y[0]===x);return `<figure>${ph(x,i,'(max-width:900px) 100vw, 400px')}${i>=0?`<figcaption>${GAL[i][1]}</figcaption>`:''}</figure>`}).join('')}</div>`:''}</div></article>
+<section class="jou jou-s"><div class="wrap">${f?`<div class="jou-f"><div><p>La formation sur ce sujet</p><h2>${f.t}</h2><p>${s.t}</p></div><a class="btn btn-or" href="#formation-${f.id}">${f.star?'Découvrir le Certificat':'Voir la formation'}</a></div>`:''}<div class="jou-h"><h2>À lire aussi</h2><a class="lnk" href="#actualites">Toutes les actualités ${SV.ar}</a></div><div class="jou-a">${au.map(x=>`<a href="#actualite-${x.id}"><span>${img(x.img||'c-seminaire','','(max-width:900px) 100vw, 400px',`style="object-position:${x.pos}"`)}</span><small>${x.d}</small><h3>${x.t}</h3></a>`).join('')}</div></div></section>
+${Q('.band.tight.pap').replace('tight pap','tight')}`};return p};
 
 chrome();
 if(PM){if(location.hash.length>1){const h=decodeURIComponent(location.hash.slice(1));if(isRoute(h))history.replaceState(null,'',url(h))}
